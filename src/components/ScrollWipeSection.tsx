@@ -168,7 +168,7 @@ export default function ScrollWipeSection({
 
           {/* 5-cube geometric rosette */}
           <svg
-            className="psx-wipe-tri pointer-events-none absolute right-[8%] top-1/2 w-[min(44vw,560px)] opacity-80 max-md:right-1/2 max-md:top-[28%] max-md:translate-x-1/2 max-md:w-[58vw] max-md:opacity-45"
+            className="psx-wipe-tri pointer-events-none absolute inset-x-0 top-[28%] mx-auto w-[54vw] opacity-50 md:inset-x-auto md:right-[8%] md:top-1/2 md:w-[min(44vw,560px)] md:opacity-80"
             viewBox="0 0 200 200"
             aria-hidden="true"
           >
