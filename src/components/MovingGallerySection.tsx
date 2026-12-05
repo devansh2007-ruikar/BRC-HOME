@@ -6,10 +6,14 @@ interface GalleryCard {
   id: string;
   image: string;
   aspect: string;
-  label: string;
-  caption: string;
   accent: string;
   variant: "horizon" | "nodes" | "beams" | "grid" | "rings" | "mesh";
+}
+
+function getCleanFileName(src: string): string {
+  const file = src.split("?")[0].split("/").pop() || "";
+  const withoutExt = file.replace(/\.[^/.]+$/, "");
+  return withoutExt.replace(/[-_]+/g, " ").trim();
 }
 
 const ROW_ONE: GalleryCard[] = [
@@ -17,8 +21,6 @@ const ROW_ONE: GalleryCard[] = [
     id: "r1-1",
     image: "/images/gallery/1.jpg",
     aspect: "376 / 815",
-    label: "HACKATHON 01",
-    caption: "ETHIndia Squad Finals",
     accent: "#38BDF8",
     variant: "horizon",
   },
@@ -26,8 +28,6 @@ const ROW_ONE: GalleryCard[] = [
     id: "r1-2",
     image: "/images/gallery/4.jpg",
     aspect: "760 / 403",
-    label: "WORKSHOP 02",
-    caption: "Zero-Knowledge Circuits",
     accent: "#0EA5E9",
     variant: "nodes",
   },
@@ -35,8 +35,6 @@ const ROW_ONE: GalleryCard[] = [
     id: "r1-3",
     image: "/images/gallery/2.jpg",
     aspect: "367 / 544",
-    label: "SUMMIT 03",
-    caption: "RBU Web3 Symposium",
     accent: "#38BDF8",
     variant: "beams",
   },
@@ -44,8 +42,6 @@ const ROW_ONE: GalleryCard[] = [
     id: "r1-4",
     image: "/images/gallery/7.jpg",
     aspect: "739 / 415",
-    label: "RESEARCH 04",
-    caption: "Consensus Whitepaper Lab",
     accent: "#22D3EE",
     variant: "rings",
   },
@@ -53,8 +49,6 @@ const ROW_ONE: GalleryCard[] = [
     id: "r1-5",
     image: "/images/gallery/3.jpg",
     aspect: "495 / 619",
-    label: "COMMUNITY 05",
-    caption: "Campus Builder Meetup",
     accent: "#38BDF8",
     variant: "mesh",
   },
@@ -65,8 +59,6 @@ const ROW_TWO: GalleryCard[] = [
     id: "r2-1",
     image: "/images/gallery/9.jpg",
     aspect: "640 / 359",
-    label: "BUILDATHON 06",
-    caption: "48-Hour Protocol Sprint",
     accent: "#0EA5E9",
     variant: "grid",
   },
@@ -74,8 +66,6 @@ const ROW_TWO: GalleryCard[] = [
     id: "r2-2",
     image: "/images/gallery/5.jpg",
     aspect: "494 / 619",
-    label: "SECURITY 07",
-    caption: "Smart Contract Audit Jam",
     accent: "#38BDF8",
     variant: "mesh",
   },
@@ -83,8 +73,6 @@ const ROW_TWO: GalleryCard[] = [
     id: "r2-3",
     image: "/images/gallery/6.jpg",
     aspect: "250 / 375",
-    label: "HARDWARE 08",
-    caption: "Campus Validator Node Lab",
     accent: "#22D3EE",
     variant: "nodes",
   },
@@ -92,8 +80,6 @@ const ROW_TWO: GalleryCard[] = [
     id: "r2-4",
     image: "/images/gallery/8.jpg",
     aspect: "365 / 547",
-    label: "COHORT 09",
-    caption: "Demo Day & Ship Night",
     accent: "#38BDF8",
     variant: "horizon",
   },
@@ -101,8 +87,6 @@ const ROW_TWO: GalleryCard[] = [
     id: "r2-5",
     image: "/images/gallery/10.jpg",
     aspect: "455 / 674",
-    label: "FOUNDERS 10",
-    caption: "Web3 Builders Showcase",
     accent: "#0EA5E9",
     variant: "beams",
   },
@@ -281,6 +265,7 @@ function CardVisual({
 
 function MarqueeCard({ card }: { card: GalleryCard }) {
   const [imgFailed, setImgFailed] = useState(false);
+  const fileName = getCleanFileName(card.image);
 
   return (
     <article
@@ -291,7 +276,7 @@ function MarqueeCard({ card }: { card: GalleryCard }) {
         {!imgFailed ? (
           <img
             src={card.image}
-            alt={card.caption}
+            alt={fileName}
             loading="lazy"
             draggable={false}
             onError={() => setImgFailed(true)}
@@ -303,12 +288,9 @@ function MarqueeCard({ card }: { card: GalleryCard }) {
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3.5 sm:p-4">
-        <span className="block truncate font-mono text-[10px] uppercase tracking-[0.16em] text-[#38BDF8]">
-          {card.label}
+        <span className="block truncate font-mono text-xs tracking-[0.08em] text-white/90">
+          {fileName}
         </span>
-        <h3 className="mt-0.5 truncate text-xs font-semibold text-white sm:text-sm">
-          {card.caption}
-        </h3>
       </div>
     </article>
   );
