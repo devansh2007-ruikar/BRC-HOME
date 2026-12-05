@@ -1,12 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 
 interface GalleryCard {
   id: string;
+  image: string;
+  aspect: string;
   label: string;
   caption: string;
-  widthClass: string;
   accent: string;
   variant: "horizon" | "nodes" | "beams" | "grid" | "rings" | "mesh";
 }
@@ -14,70 +15,96 @@ interface GalleryCard {
 const ROW_ONE: GalleryCard[] = [
   {
     id: "r1-1",
+    image: "/images/gallery/1.jpg",
+    aspect: "376 / 815",
     label: "HACKATHON 01",
     caption: "ETHIndia Squad Finals",
-    widthClass: "w-[260px] sm:w-[380px]",
     accent: "#38BDF8",
     variant: "horizon",
   },
   {
     id: "r1-2",
+    image: "/images/gallery/4.jpg",
+    aspect: "760 / 403",
     label: "WORKSHOP 02",
     caption: "Zero-Knowledge Circuits",
-    widthClass: "w-[180px] sm:w-[240px]",
     accent: "#0EA5E9",
     variant: "nodes",
   },
   {
     id: "r1-3",
+    image: "/images/gallery/2.jpg",
+    aspect: "367 / 544",
     label: "SUMMIT 03",
     caption: "RBU Web3 Symposium",
-    widthClass: "w-[280px] sm:w-[400px]",
     accent: "#38BDF8",
     variant: "beams",
   },
   {
     id: "r1-4",
+    image: "/images/gallery/7.jpg",
+    aspect: "739 / 415",
     label: "RESEARCH 04",
     caption: "Consensus Whitepaper Lab",
-    widthClass: "w-[190px] sm:w-[260px]",
     accent: "#22D3EE",
     variant: "rings",
+  },
+  {
+    id: "r1-5",
+    image: "/images/gallery/3.jpg",
+    aspect: "495 / 619",
+    label: "COMMUNITY 05",
+    caption: "Campus Builder Meetup",
+    accent: "#38BDF8",
+    variant: "mesh",
   },
 ];
 
 const ROW_TWO: GalleryCard[] = [
   {
     id: "r2-1",
-    label: "BUILDATHON 05",
+    image: "/images/gallery/9.jpg",
+    aspect: "640 / 359",
+    label: "BUILDATHON 06",
     caption: "48-Hour Protocol Sprint",
-    widthClass: "w-[200px] sm:w-[270px]",
     accent: "#0EA5E9",
     variant: "grid",
   },
   {
     id: "r2-2",
-    label: "SECURITY 06",
+    image: "/images/gallery/5.jpg",
+    aspect: "494 / 619",
+    label: "SECURITY 07",
     caption: "Smart Contract Audit Jam",
-    widthClass: "w-[300px] sm:w-[430px]",
     accent: "#38BDF8",
     variant: "mesh",
   },
   {
     id: "r2-3",
-    label: "HARDWARE 07",
+    image: "/images/gallery/6.jpg",
+    aspect: "250 / 375",
+    label: "HARDWARE 08",
     caption: "Campus Validator Node Lab",
-    widthClass: "w-[210px] sm:w-[280px]",
     accent: "#22D3EE",
     variant: "nodes",
   },
   {
     id: "r2-4",
-    label: "COHORT 08",
+    image: "/images/gallery/8.jpg",
+    aspect: "365 / 547",
+    label: "COHORT 09",
     caption: "Demo Day & Ship Night",
-    widthClass: "w-[270px] sm:w-[370px]",
     accent: "#38BDF8",
     variant: "horizon",
+  },
+  {
+    id: "r2-5",
+    image: "/images/gallery/10.jpg",
+    aspect: "455 / 674",
+    label: "FOUNDERS 10",
+    caption: "Web3 Builders Showcase",
+    accent: "#0EA5E9",
+    variant: "beams",
   },
 ];
 
@@ -252,6 +279,41 @@ function CardVisual({
   );
 }
 
+function MarqueeCard({ card }: { card: GalleryCard }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  return (
+    <article
+      style={{ aspectRatio: card.aspect }}
+      className="group/card relative h-[200px] shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-zinc-900 transition-colors duration-300 hover:border-[#38BDF8]/70 sm:h-[260px]"
+    >
+      <div className="h-full w-full transition-transform duration-500 ease-out group-hover/card:scale-105">
+        {!imgFailed ? (
+          <img
+            src={card.image}
+            alt={card.caption}
+            loading="lazy"
+            draggable={false}
+            onError={() => setImgFailed(true)}
+            className="h-full w-full object-cover object-top"
+          />
+        ) : (
+          <CardVisual variant={card.variant} accent={card.accent} />
+        )}
+      </div>
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3.5 sm:p-4">
+        <span className="block truncate font-mono text-[10px] uppercase tracking-[0.16em] text-[#38BDF8]">
+          {card.label}
+        </span>
+        <h3 className="mt-0.5 truncate text-xs font-semibold text-white sm:text-sm">
+          {card.caption}
+        </h3>
+      </div>
+    </article>
+  );
+}
+
 function MarqueeRow({
   cards,
   durationSec,
@@ -270,23 +332,7 @@ function MarqueeRow({
         className="mg-track flex shrink-0 items-stretch gap-4 pr-4 group-hover:[animation-play-state:paused]"
       >
         {repeated.map((card, index) => (
-          <article
-            key={`${card.id}-${index}`}
-            className={`group/card relative h-[175px] shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-zinc-900 transition-colors duration-300 hover:border-[#38BDF8]/70 sm:h-[240px] ${card.widthClass}`}
-          >
-            <div className="h-full w-full grayscale transition-all duration-500 ease-out group-hover/card:scale-105 group-hover/card:grayscale-0">
-              <CardVisual variant={card.variant} accent={card.accent} />
-            </div>
-
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#38BDF8]">
-                {card.label}
-              </span>
-              <h3 className="mt-0.5 text-sm font-semibold text-white sm:text-base">
-                {card.caption}
-              </h3>
-            </div>
-          </article>
+          <MarqueeCard key={`${card.id}-${index}`} card={card} />
         ))}
       </div>
     </div>
