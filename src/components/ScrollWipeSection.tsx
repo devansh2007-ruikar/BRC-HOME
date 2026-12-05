@@ -168,7 +168,7 @@ export default function ScrollWipeSection({
 
           {/* 5-cube geometric rosette */}
           <svg
-            className="psx-wipe-tri pointer-events-none absolute right-[8%] top-1/2 w-[min(44vw,560px)] opacity-80 max-md:right-[-8%] max-md:w-[76vw] max-md:opacity-55"
+            className="psx-wipe-tri pointer-events-none absolute right-[8%] top-1/2 w-[min(44vw,560px)] opacity-80 max-md:right-1/2 max-md:top-[28%] max-md:translate-x-1/2 max-md:w-[58vw] max-md:opacity-45"
             viewBox="0 0 200 200"
             aria-hidden="true"
           >
@@ -204,13 +204,13 @@ export default function ScrollWipeSection({
           {/* Kinetic statement lines + monospace note */}
           <div
             ref={copyRef}
-            className="absolute left-[clamp(20px,16vw,260px)] top-1/2 flex max-w-[min(calc(100%-40px),760px)] -translate-y-1/2 flex-col gap-2.5 max-md:left-5"
+            className="absolute left-[clamp(20px,16vw,260px)] top-1/2 flex max-w-[min(calc(100%-40px),760px)] -translate-y-1/2 flex-col gap-2.5 max-md:left-4 max-md:right-4 max-md:top-[64%]"
           >
             {STATEMENT_LINES.map((line) => (
               <span
                 key={line}
                 style={{ clipPath: "inset(0 100% 0 0)" }}
-                className="psx-wipe-line block w-fit bg-[#38BDF8] px-[0.28em] pt-[0.12em] pb-[0.16em] text-[clamp(24px,4.6vw,64px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-black"
+                className="psx-wipe-line block w-fit bg-[#38BDF8] px-[0.28em] pt-[0.12em] pb-[0.16em] text-[clamp(20px,4.6vw,64px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-black"
               >
                 {line}
               </span>

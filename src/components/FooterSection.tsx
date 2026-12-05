@@ -116,14 +116,14 @@ function FooterMosaicTitle() {
       const w = stage.clientWidth;
       const h = stage.clientHeight;
       if (!w || !h) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const dpr = Math.min(window.devicePixelRatio || 1, w < 768 ? 1.25 : 1.75);
       renderer.setPixelRatio(dpr);
       renderer.setSize(w, h, false);
       const aspect = w / h;
       camera.aspect = aspect;
       camera.updateProjectionMatrix();
       const tan = Math.tan(THREE.MathUtils.degToRad(19));
-      const heroW = 2 * tan * 9.2 * aspect * (aspect < 1 ? 1.04 : 1.0);
+      const heroW = 2 * tan * 9.2 * aspect * (aspect < 1 ? 0.94 : 1.0);
       wordMesh.scale.set(heroW, heroW / (2400 / 420), 1);
     };
 
@@ -177,7 +177,7 @@ function FooterMosaicTitle() {
   return (
     <div
       ref={stageRef}
-      className="relative h-[22vw] min-h-[110px] max-h-[240px] w-full overflow-hidden border-t border-white/10"
+      className="relative h-[20vw] min-h-[84px] max-h-[240px] w-full overflow-hidden border-t border-white/10"
     >
       <canvas
         ref={canvasRef}
@@ -306,7 +306,7 @@ export default function FooterSection() {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Blockchain RBU on Instagram"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-xs text-white/85 transition-colors duration-150 hover:border-[#38BDF8] hover:bg-[#38BDF8]/10 hover:text-[#38BDF8]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-xs text-white/85 transition-colors duration-150 hover:border-[#38BDF8] hover:bg-[#38BDF8]/10 hover:text-[#38BDF8]"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -330,7 +330,7 @@ export default function FooterSection() {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Blockchain RBU on LinkedIn"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-xs text-white/85 transition-colors duration-150 hover:border-[#38BDF8] hover:bg-[#38BDF8]/10 hover:text-[#38BDF8]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-xs text-white/85 transition-colors duration-150 hover:border-[#38BDF8] hover:bg-[#38BDF8]/10 hover:text-[#38BDF8]"
               >
                 <svg
                   viewBox="0 0 24 24"

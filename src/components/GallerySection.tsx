@@ -167,7 +167,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     category: "Hackathons",
     date: "NOV 2025",
     location: "Main Auditorium",
-    span: "md:col-span-2 md:row-span-2 min-h-[320px] md:min-h-[420px]",
+    span: "md:col-span-2 md:row-span-2 min-h-[260px] md:min-h-[420px]",
     accent: "#38BDF8",
     pattern: "nodes",
   },
@@ -177,7 +177,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     category: "Workshops",
     date: "OCT 2025",
     location: "Lab 204",
-    span: "min-h-[220px]",
+    span: "min-h-[200px] sm:min-h-[220px]",
     accent: "#0EA5E9",
     pattern: "blocks",
   },
@@ -187,7 +187,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     category: "Research",
     date: "SEP 2025",
     location: "Seminar Room B",
-    span: "min-h-[220px]",
+    span: "min-h-[200px] sm:min-h-[220px]",
     accent: "#0284C7",
     pattern: "grid",
   },
@@ -197,7 +197,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     category: "Workshops",
     date: "AUG 2025",
     location: "Innovation Hub",
-    span: "min-h-[240px]",
+    span: "min-h-[200px] sm:min-h-[240px]",
     accent: "#38BDF8",
     pattern: "waves",
   },
@@ -207,7 +207,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     category: "Hackathons",
     date: "APR 2025",
     location: "Engineering Hall",
-    span: "md:col-span-2 min-h-[240px]",
+    span: "md:col-span-2 min-h-[200px] sm:min-h-[240px]",
     accent: "#0EA5E9",
     pattern: "prism",
   },
@@ -397,18 +397,18 @@ export default function GallerySection() {
   return (
     <section
       id="next-content"
-      className="relative z-10 -mt-[135vh] min-h-screen w-full bg-paper pt-[36vh] pb-16"
+      className="relative z-10 -mt-[135vh] min-h-screen w-full bg-paper pt-[32vh] pb-14 sm:pt-[36vh] sm:pb-16"
     >
       <div className="pointer-events-none absolute inset-0 bg-architectural-grid mask-radial-fade" />
 
       {/* Top Crypto Coins LogoLoop */}
-      <div className="relative z-10 mb-14 border-y border-charcoal/10 bg-white/75 py-4 backdrop-blur-sm">
+      <div className="relative z-10 mb-10 border-y border-charcoal/10 bg-white/75 py-3.5 backdrop-blur-sm sm:mb-14 sm:py-4">
         <LogoLoop
           logos={CRYPTO_LOGOS}
-          speed={90}
+          speed={85}
           direction="left"
-          logoHeight={26}
-          gap={48}
+          logoHeight={22}
+          gap={36}
           hoverSpeed={0}
           scaleOnHover
           labels="inline"
@@ -417,7 +417,10 @@ export default function GallerySection() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-8 lg:px-12">
+      <div
+        id="club-gallery"
+        className="relative z-10 mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-8 lg:px-12"
+      >
         {/* Section Header + Filters */}
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -447,7 +450,7 @@ export default function GallerySection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(cat)}
-                  className={`rounded-full border px-4 py-1.5 font-mono text-xs tracking-wide transition-colors duration-200 ${
+                  className={`min-h-[40px] rounded-full border px-4 py-2 font-mono text-xs tracking-wide transition-colors duration-200 ${
                     active
                       ? "border-charcoal bg-charcoal text-white"
                       : "border-charcoal/15 bg-white/90 text-charcoal/70 hover:border-charcoal/40 hover:text-charcoal"
@@ -555,7 +558,7 @@ export default function GallerySection() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-black text-white shadow-2xl"
+              className="w-full max-w-2xl max-h-[90vh] overflow-y-auto overflow-x-hidden rounded-2xl border border-white/15 bg-black text-white shadow-2xl"
             >
               <div className="aspect-[16/10] w-full overflow-hidden">
                 <ArtworkPattern
@@ -578,7 +581,7 @@ export default function GallerySection() {
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
-                  className="rounded-full border border-white/20 px-4 py-1.5 font-mono text-xs text-white transition-colors hover:bg-white hover:text-black"
+                  className="min-h-[44px] shrink-0 rounded-full border border-white/20 px-5 py-2 font-mono text-xs text-white transition-colors hover:bg-white hover:text-black"
                 >
                   Close
                 </button>

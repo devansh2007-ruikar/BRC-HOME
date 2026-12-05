@@ -147,18 +147,18 @@ export default function MemberAdvantagesSection() {
   return (
     <section
       id="member-advantages"
-      className="relative z-10 w-full border-t border-charcoal/10 bg-paper pb-24"
+      className="relative z-10 w-full border-t border-charcoal/10 bg-paper pb-16 sm:pb-24"
     >
       <div className="pointer-events-none absolute inset-0 bg-architectural-grid mask-radial-fade" />
 
       {/* Logo Chain Between About & Perks */}
-      <div className="relative z-10 border-b border-charcoal/10 bg-white/85 py-4 backdrop-blur-sm">
+      <div className="relative z-10 border-b border-charcoal/10 bg-white/85 py-3.5 backdrop-blur-sm sm:py-4">
         <LogoLoop
           logos={ECOSYSTEM_LOGOS}
-          speed={90}
+          speed={85}
           direction="left"
-          logoHeight={24}
-          gap={48}
+          logoHeight={22}
+          gap={36}
           hoverSpeed={0}
           scaleOnHover
           labels="inline"
@@ -167,7 +167,7 @@ export default function MemberAdvantagesSection() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 pt-20 sm:px-8 lg:px-12">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pt-14 sm:px-8 sm:pt-20 lg:px-12">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}

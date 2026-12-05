@@ -130,14 +130,14 @@ function AboutMosaicWord() {
       const w = stage.clientWidth;
       const h = stage.clientHeight;
       if (!w || !h) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const dpr = Math.min(window.devicePixelRatio || 1, w < 768 ? 1.25 : 1.75);
       renderer.setPixelRatio(dpr);
       renderer.setSize(w, h, false);
       const aspect = w / h;
       camera.aspect = aspect;
       camera.updateProjectionMatrix();
       const tan = Math.tan(THREE.MathUtils.degToRad(19));
-      const heroW = 2 * tan * 9.2 * aspect * (aspect < 1 ? 1.04 : 1.0);
+      const heroW = 2 * tan * 9.2 * aspect * (aspect < 1 ? 0.94 : 1.0);
       wordMesh.scale.set(heroW, heroW / (2400 / 520), 1);
     };
 
@@ -191,7 +191,7 @@ function AboutMosaicWord() {
   return (
     <div
       ref={stageRef}
-      className="relative flex h-screen w-full items-center justify-center overflow-hidden"
+      className="relative flex h-[54vh] min-h-[320px] w-full items-center justify-center overflow-hidden sm:h-screen"
     >
       <canvas
         ref={canvasRef}
@@ -224,7 +224,7 @@ export default function AboutClubScrollSection() {
       id="about-chapter"
       ref={sectionRef}
       style={{ backgroundColor: bgColor }}
-      className="relative z-10 -mt-[135vh] w-full border-t border-charcoal/10 pt-[28vh]"
+      className="relative z-10 w-full border-t border-charcoal/10"
     >
       {/* Persistent architectural grid + subtle #38BDF8 sky glow */}
       <div className="pointer-events-none absolute inset-0 bg-architectural-grid-transparent mask-radial-fade" />
@@ -245,7 +245,7 @@ export default function AboutClubScrollSection() {
         </p>
 
         {/* Mechanical Split-Flap Board */}
-        <div className="mt-5 overflow-x-auto pb-2">
+        <div className="mt-5 max-w-full overflow-hidden pb-2">
           <SplitFlapText
             words={["ABOUT CHAPTER", "RBU PROTOCOL", "OPEN INTERNET"]}
             flipDuration={0.11}
@@ -260,9 +260,9 @@ export default function AboutClubScrollSection() {
             textColor="#F8FAFC"
             glare={0.25}
             depth={0.6}
-            tileRadius={8}
-            gap={6}
-            fontSize="clamp(22px, 3.6vw, 44px)"
+            tileRadius={6}
+            gap="clamp(2px, 0.7vw, 6px)"
+            fontSize="clamp(15px, 3.8vw, 44px)"
             loop
             padTo={13}
             intro

@@ -189,7 +189,7 @@ export default function BlockchainHero() {
       const w = stage.clientWidth;
       const h = stage.clientHeight;
       if (!w || !h) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const dpr = Math.min(window.devicePixelRatio || 1, w < 768 ? 1.25 : 1.75);
       renderer.setPixelRatio(dpr);
       renderer.setSize(w, h, false);
       const aspect = w / h;
@@ -197,7 +197,7 @@ export default function BlockchainHero() {
       camera.updateProjectionMatrix();
       backdropMat.uniforms.uAspect.value = aspect;
       const tan = Math.tan(THREE.MathUtils.degToRad(19));
-      const heroW = 2 * tan * 9.2 * aspect * (aspect < 1 ? 1.04 : 1.0);
+      const heroW = 2 * tan * 9.2 * aspect * (aspect < 1 ? 0.94 : 1.0);
       wordMesh.scale.set(heroW, heroW / (2048 / 600), 1);
     };
 

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import BlockchainHero from "@/components/BlockchainHero";
 import ScrollWipeSection from "@/components/ScrollWipeSection";
+import GallerySection from "@/components/GallerySection";
 import AboutClubScrollSection from "@/components/AboutClubScrollSection";
 import MemberAdvantagesSection from "@/components/MemberAdvantagesSection";
 import FooterSection from "@/components/FooterSection";
@@ -21,7 +22,10 @@ export default function HomePage() {
       {/* 2. Pure Black (#000000) Inverted Wipe Section */}
       <ScrollWipeSection onInvertChange={setInverted} />
 
-      {/* 3. About Our Club (White -> Light Blue + Mosaic Title + Story & Objectives) */}
+      {/* 3. Event & Club Gallery Section */}
+      <GallerySection />
+
+      {/* 4. About Our Club (White -> Light Blue + Mosaic Title + Story & Objectives) */}
       <AboutClubScrollSection />
 
       {/* 5. Member Advantages — Why Join The Chapter? */}
