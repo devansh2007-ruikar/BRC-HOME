@@ -397,7 +397,7 @@ export default function GallerySection() {
   return (
     <section
       id="next-content"
-      className="relative z-10 -mt-[100vh] min-h-screen w-full bg-paper pt-20 pb-16"
+      className="relative z-10 -mt-[135vh] min-h-screen w-full bg-paper pt-[36vh] pb-16"
     >
       <div className="pointer-events-none absolute inset-0 bg-architectural-grid mask-radial-fade" />
 

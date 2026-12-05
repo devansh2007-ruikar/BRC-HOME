@@ -67,7 +67,7 @@ export default function ScrollWipeSection({
       const p = pSmooth;
 
       const wipe = 1 - Math.pow(1 - seg(p, 0.01, 0.24), 2);
-      const hole = smooth(seg(p, 0.7, 0.96));
+      const hole = smooth(seg(p, 0.84, 0.98));
       const sheetOn = wipe > 0 && hole < 1;
 
       sheet.style.visibility = sheetOn ? "visible" : "hidden";
@@ -105,7 +105,7 @@ export default function ScrollWipeSection({
         const noteAlpha = seg(p, 0.44, 0.54);
         note.style.opacity = noteAlpha < 0.004 ? "0" : noteAlpha.toFixed(3);
 
-        const copyAlpha = 1 - seg(p, 0.64, 0.74);
+        const copyAlpha = 1 - seg(p, 0.64, 0.72);
         copy.style.opacity = copyAlpha < 0.004 ? "0" : copyAlpha.toFixed(3);
       } else {
         leftBeam.style.visibility = "hidden";
@@ -154,7 +154,7 @@ export default function ScrollWipeSection({
       `}</style>
 
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        {/* Inverted wipe sheet extracted from PrismHeroScrollShowcase */}
+        {/* Pure black inverted wipe sheet */}
         <div
           ref={sheetRef}
           style={{
@@ -166,7 +166,7 @@ export default function ScrollWipeSection({
           {/* Radial dot field */}
           <div className="psx-wipe-dots pointer-events-none absolute inset-0" />
 
-          {/* Spinning 5-cube geometric rosette (light blue / cyan gradient) */}
+          {/* 5-cube geometric rosette */}
           <svg
             className="psx-wipe-tri pointer-events-none absolute right-[8%] top-1/2 w-[min(44vw,560px)] opacity-80 max-md:right-[-8%] max-md:w-[76vw] max-md:opacity-55"
             viewBox="0 0 200 200"
@@ -225,18 +225,17 @@ export default function ScrollWipeSection({
           </div>
         </div>
 
-        {/* Small shiny light-blue/white seam beams on the splitting curtain edges */}
+        {/* Crisp 1.5px light-blue hairline edges on the parting curtain */}
         <div
           ref={leftBeamRef}
           style={{
             visibility: "hidden",
             opacity: 0,
             background:
-              "linear-gradient(to bottom, transparent 0%, #38BDF8 20%, #FFFFFF 50%, #38BDF8 80%, transparent 100%)",
-            boxShadow:
-              "0 0 18px 2px rgba(56, 189, 248, 0.8), 0 0 38px 6px rgba(14, 165, 233, 0.35)",
+              "linear-gradient(to bottom, transparent 0%, #38BDF8 15%, #FFFFFF 50%, #38BDF8 85%, transparent 100%)",
+            boxShadow: "0 0 8px rgba(56, 189, 248, 0.45)",
           }}
-          className="pointer-events-none absolute inset-y-0 z-30 w-[2px] -translate-x-1/2"
+          className="pointer-events-none absolute inset-y-0 z-30 w-[1.5px] -translate-x-1/2"
           aria-hidden="true"
         />
         <div
@@ -245,11 +244,10 @@ export default function ScrollWipeSection({
             visibility: "hidden",
             opacity: 0,
             background:
-              "linear-gradient(to bottom, transparent 0%, #38BDF8 20%, #FFFFFF 50%, #38BDF8 80%, transparent 100%)",
-            boxShadow:
-              "0 0 18px 2px rgba(56, 189, 248, 0.8), 0 0 38px 6px rgba(14, 165, 233, 0.35)",
+              "linear-gradient(to bottom, transparent 0%, #38BDF8 15%, #FFFFFF 50%, #38BDF8 85%, transparent 100%)",
+            boxShadow: "0 0 8px rgba(56, 189, 248, 0.45)",
           }}
-          className="pointer-events-none absolute inset-y-0 z-30 w-[2px] -translate-x-1/2"
+          className="pointer-events-none absolute inset-y-0 z-30 w-[1.5px] -translate-x-1/2"
           aria-hidden="true"
         />
       </div>
