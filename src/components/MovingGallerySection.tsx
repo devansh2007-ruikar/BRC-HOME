@@ -270,7 +270,7 @@ function MarqueeCard({ card }: { card: GalleryCard }) {
   return (
     <article
       style={{ aspectRatio: card.aspect }}
-      className="group/card relative h-[200px] shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-zinc-900 transition-colors duration-300 hover:border-[#38BDF8]/70 sm:h-[260px]"
+      className="group/card relative h-[200px] shrink-0 overflow-hidden rounded-2xl border border-charcoal/15 bg-white shadow-sm transition-colors duration-300 hover:border-electric sm:h-[260px]"
     >
       <div className="h-full w-full transition-transform duration-500 ease-out group-hover/card:scale-105">
         {!imgFailed ? (
@@ -325,8 +325,9 @@ export default function MovingGallerySection() {
   return (
     <section
       id="moving-gallery"
-      className="relative z-10 w-full overflow-hidden border-t border-white/10 bg-black py-20 text-white sm:py-28"
+      className="relative z-10 w-full overflow-hidden border-t border-charcoal/10 bg-[#BAE6FD] py-20 text-charcoal sm:py-28"
     >
+      <div className="pointer-events-none absolute inset-0 bg-architectural-grid-transparent mask-radial-fade" />
       <style>{`
         @keyframes mg-left-to-right {
           0% { transform: translate3d(-50%, 0, 0); }
@@ -344,19 +345,19 @@ export default function MovingGallerySection() {
       `}</style>
 
       {/* Header matching reference layout */}
-      <div className="mx-auto mb-12 max-w-6xl px-4 sm:mb-16 sm:px-8 lg:px-12">
-        <span className="font-mono text-xs tracking-[0.08em] text-white/65">
+      <div className="relative z-10 mx-auto mb-12 max-w-6xl px-4 sm:mb-16 sm:px-8 lg:px-12">
+        <span className="font-mono text-xs tracking-[0.08em] text-electric">
           [Gallery]
         </span>
 
         <div className="mt-4 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="max-w-xl text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">
+          <h2 className="max-w-xl text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-charcoal sm:text-5xl">
             Moments That Move
             <br />
             the Chapter Forward
           </h2>
 
-          <p className="max-w-xs text-xs leading-relaxed text-white/65 sm:text-sm">
+          <p className="max-w-xs text-xs leading-relaxed text-charcoal/75 sm:text-sm">
             A visual journey of our commitment to building decentralized systems
             and empowering student builders at RBU.
           </p>
@@ -364,7 +365,7 @@ export default function MovingGallerySection() {
       </div>
 
       {/* Two Left-to-Right Moving Rows */}
-      <div className="flex flex-col gap-4">
+      <div className="relative z-10 flex flex-col gap-4">
         <MarqueeRow cards={ROW_ONE} durationSec={64} />
         <MarqueeRow cards={ROW_TWO} durationSec={76} />
       </div>
