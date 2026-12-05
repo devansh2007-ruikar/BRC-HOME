@@ -6,6 +6,7 @@ import BlockchainHero from "@/components/BlockchainHero";
 import ScrollWipeSection from "@/components/ScrollWipeSection";
 import GallerySection from "@/components/GallerySection";
 import AboutClubScrollSection from "@/components/AboutClubScrollSection";
+import MovingGallerySection from "@/components/MovingGallerySection";
 import MemberAdvantagesSection from "@/components/MemberAdvantagesSection";
 import FooterSection from "@/components/FooterSection";
 
@@ -28,7 +29,10 @@ export default function HomePage() {
       {/* 4. About Our Club (White -> Light Blue + Mosaic Title + Story & Objectives) */}
       <AboutClubScrollSection />
 
-      {/* 5. Member Advantages — Why Join The Chapter? */}
+      {/* 5. Left-to-Right Moving Gallery after About Our Club */}
+      <MovingGallerySection />
+
+      {/* 6. Member Advantages — Why Join The Chapter? */}
       <MemberAdvantagesSection />
 
       {/* 6. Footer + Top & Bottom Bitcoin Logo Chains */}
