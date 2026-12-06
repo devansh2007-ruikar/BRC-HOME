@@ -138,8 +138,8 @@ export default function ScrollWipeSection({
     >
       <style>{`
         @keyframes psx-wipe-spin {
-          0%, 100% { transform: translateY(-50%) translate3d(0, 0, 0) scale(1); }
-          50% { transform: translateY(-50%) translate3d(0, -10px, 0) scale(1.018); }
+          from { transform: translateY(-50%) rotate(0deg); }
+          to { transform: translateY(-50%) rotate(360deg); }
         }
         .psx-wipe-dots {
           background-image: radial-gradient(circle, rgba(255, 255, 255, 0.22) 1px, transparent 1.5px);
@@ -147,7 +147,7 @@ export default function ScrollWipeSection({
           background-position: 60px 60px;
         }
         .psx-wipe-tri {
-          animation: psx-wipe-spin 6s ease-in-out infinite;
+          animation: psx-wipe-spin 24s linear infinite;
         }
         @media (prefers-reduced-motion: reduce) {
           .psx-wipe-tri { animation: none; }

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Link from "next/link";
 import * as THREE from "three";
 import LogoLoop, { type LogoItem } from "@/components/LogoLoop";
 
@@ -258,11 +259,11 @@ const BITCOIN_CHAIN_LOGOS: LogoItem[] = [
 ];
 
 const PLATFORM_LINKS = [
-  { label: "Home", href: "https://blockchain-rbu-website.vercel.app/" },
-  { label: "About Us", href: "https://blockchain-rbu-website.vercel.app/#about" },
-  { label: "Perks", href: "https://blockchain-rbu-website.vercel.app/#perks" },
-  { label: "Events", href: "https://blockchain-rbu-website.vercel.app/#events" },
-  { label: "Resources", href: "https://blockchain-rbu-website.vercel.app/resources" },
+  { label: "Home", href: "/" },
+  { label: "Gallery", href: "/#club-gallery" },
+  { label: "About Us", href: "/#about-story" },
+  { label: "Perks", href: "/#member-advantages" },
+  { label: "Contributors", href: "/contributors" },
 ];
 
 export default function FooterSection() {
@@ -358,14 +359,12 @@ export default function FooterSection() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {PLATFORM_LINKS.map((link) => (
                 <li key={link.label}>
-                  <a
+                  <Link
                     href={link.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
                     className="text-white/70 transition-colors duration-150 hover:text-white"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

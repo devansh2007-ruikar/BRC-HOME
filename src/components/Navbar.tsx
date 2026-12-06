@@ -22,7 +22,7 @@ function RbuCubeLogo({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 200 200"
-      className={className}
+      className={`${className} animate-[spin_14s_linear_infinite] motion-reduce:animate-none`}
       aria-hidden="true"
     >
       <defs>
