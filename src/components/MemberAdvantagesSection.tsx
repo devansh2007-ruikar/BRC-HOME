@@ -162,7 +162,6 @@ export default function MemberAdvantagesSection() {
           hoverSpeed={0}
           scaleOnHover
           labels="inline"
-          muted={0.45}
           ariaLabel="Web3 protocols and ecosystems"
         />
       </div>

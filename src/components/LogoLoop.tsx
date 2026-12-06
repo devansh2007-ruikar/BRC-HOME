@@ -1081,7 +1081,7 @@ export const LogoLoop = memo<LogoLoopProps>(
                     data-color={item.hoverColor ? '' : undefined}
                     style={
                       item.hoverColor
-                        ? ({ '--logoloop-item-color': item.hoverColor } as React.CSSProperties)
+                        ? ({ color: item.hoverColor, '--logoloop-item-color': item.hoverColor } as React.CSSProperties)
                         : undefined
                     }
                   >

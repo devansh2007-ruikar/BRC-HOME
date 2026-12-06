@@ -412,7 +412,6 @@ export default function GallerySection() {
           hoverSpeed={0}
           scaleOnHover
           labels="inline"
-          muted={0.45}
           ariaLabel="Crypto ecosystems and protocols"
         />
       </div>
@@ -535,7 +534,6 @@ export default function GallerySection() {
           hoverSpeed={0}
           scaleOnHover
           labels="inline"
-          muted={0.45}
           ariaLabel="Crypto ecosystems and protocols"
         />
       </div>

@@ -282,7 +282,6 @@ export default function FooterSection() {
           hoverSpeed={0}
           scaleOnHover
           labels="inline"
-          muted={0.4}
           ariaLabel="Bitcoin protocol chain top"
         />
       </div>
@@ -471,7 +470,6 @@ export default function FooterSection() {
           hoverSpeed={0}
           scaleOnHover
           labels="inline"
-          muted={0.4}
           ariaLabel="Bitcoin protocol chain bottom"
         />
       </div>
