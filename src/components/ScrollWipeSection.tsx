@@ -66,8 +66,9 @@ export default function ScrollWipeSection({
       if (Math.abs(pT - pSmooth) < 0.00002) pSmooth = pT;
       const p = pSmooth;
 
-      const wipe = 1 - Math.pow(1 - seg(p, 0.01, 0.24), 2);
-      const hole = smooth(seg(p, 0.84, 0.98));
+      const isMobile = window.innerWidth < 768;
+      const wipe = 1 - Math.pow(1 - seg(p, 0.01, isMobile ? 0.35 : 0.24), 2);
+      const hole = isMobile ? 0 : smooth(seg(p, 0.84, 0.98));
       const sheetOn = wipe > 0 && hole < 1;
 
       sheet.style.visibility = sheetOn ? "visible" : "hidden";
@@ -105,7 +106,7 @@ export default function ScrollWipeSection({
         const noteAlpha = seg(p, 0.44, 0.54);
         note.style.opacity = noteAlpha < 0.004 ? "0" : noteAlpha.toFixed(3);
 
-        const copyAlpha = 1 - seg(p, 0.64, 0.72);
+        const copyAlpha = isMobile ? 1 : 1 - seg(p, 0.64, 0.72);
         copy.style.opacity = copyAlpha < 0.004 ? "0" : copyAlpha.toFixed(3);
       } else {
         leftBeam.style.visibility = "hidden";
@@ -133,7 +134,7 @@ export default function ScrollWipeSection({
       id="wipe-section"
       ref={trackRef}
       aria-label="Scroll-driven inverted wipe reveal"
-      className="pointer-events-none relative z-20 -mt-[100vh] h-[280vh]"
+      className="pointer-events-none relative z-20 -mt-[100vh] h-[200vh] md:h-[280vh]"
     >
       <style>{`
         @keyframes psx-wipe-spin {
