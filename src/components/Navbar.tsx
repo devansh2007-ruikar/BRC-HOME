@@ -17,6 +17,38 @@ const ITEMS: GooeyNavItem[] = [
   { label: "Contact", href: "/#footer" },
 ];
 
+function RbuCubeLogo({ className = "h-7 w-7" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      className={className}
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="nav-rosette-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#22D3EE" />
+          <stop offset="50%" stopColor="#38BDF8" />
+          <stop offset="100%" stopColor="#2563EB" />
+        </linearGradient>
+      </defs>
+      <g
+        fill="none"
+        stroke="url(#nav-rosette-grad)"
+        strokeWidth="7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {[0, 72, 144, 216, 288].map((angle) => (
+          <g key={angle} transform={`rotate(${angle} 100 100)`}>
+            <polygon points="100,110 131.2,128 131.2,164 100,182 68.8,164 68.8,128" />
+            <path d="M100 146 L100 110 M100 146 L131.2 164 M100 146 L68.8 164" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
 export default function Navbar({ inverted }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -94,38 +126,41 @@ export default function Navbar({ inverted }: NavbarProps) {
 
   return (
     <div className="fixed top-4 left-0 right-0 z-50 px-4 pointer-events-none sm:top-5">
-      {/* Desktop Logo + GooeyNav (>= 768px) */}
-      <div className="hidden items-center justify-center gap-3 md:flex">
-        <a
-          href="/"
-          onClick={(e) => {
-            e.preventDefault();
-            navigateTo(0, ITEMS[0]);
-          }}
-          aria-label="Blockchain RBU Chapter Home"
-          className={`pointer-events-auto inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 backdrop-blur-xl transition-colors duration-300 ${
+      {/* Desktop Combined Logo + GooeyNav Pill (>= 768px) */}
+      <div className="hidden justify-center md:flex">
+        <div
+          className={`pointer-events-auto inline-flex items-center gap-2 rounded-full border p-1.5 backdrop-blur-xl transition-colors duration-300 ${
             inverted
-              ? "border-white/15 bg-charcoal/70 text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
-              : "border-charcoal/10 bg-white/85 text-charcoal shadow-[0_12px_32px_rgba(9,9,11,0.08)]"
+              ? "border-white/10 bg-[#26232e]/70 text-[#f4f4f5] shadow-[0_22px_44px_-20px_rgba(0,0,0,0.8),0_6px_16px_-8px_rgba(0,0,0,0.5)]"
+              : "border-charcoal/10 bg-[#f0f0f3]/80 text-[#27272a] shadow-[0_22px_44px_-22px_rgba(24,24,27,0.3),0_6px_16px_-10px_rgba(24,24,27,0.16)]"
           }`}
         >
-          <img
-            src="/images/rbu-logo.png"
-            alt="Blockchain RBU Chapter"
-            className="h-7 w-7 rounded-full bg-white object-contain p-0.5"
-          />
-          <span className="font-mono text-xs font-bold tracking-[0.1em] uppercase">
-            RBU
-          </span>
-        </a>
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo(0, ITEMS[0]);
+            }}
+            aria-label="Blockchain RBU Chapter Home"
+            className="inline-flex items-center gap-2 rounded-full pl-3 pr-2 py-1.5 transition-opacity hover:opacity-80"
+          >
+            <RbuCubeLogo className="h-6 w-6 shrink-0" />
+            <span className="font-mono text-xs font-bold tracking-[0.12em] uppercase">
+              RBU
+            </span>
+          </a>
 
-        <div className="pointer-events-auto">
+          <span
+            aria-hidden="true"
+            className={`h-5 w-px ${inverted ? "bg-white/15" : "bg-charcoal/15"}`}
+          />
+
           <GooeyNav
             items={ITEMS}
             activeIndex={activeIndex}
             theme={inverted ? "dark" : "light"}
             size="md"
-            frame={true}
+            frame={false}
             particleCount={15}
             spread={56}
             animationTime={600}
@@ -155,11 +190,7 @@ export default function Navbar({ inverted }: NavbarProps) {
             }}
             className="inline-flex items-center gap-2.5 font-mono text-xs font-bold tracking-[0.14em] uppercase"
           >
-            <img
-              src="/images/rbu-logo.png"
-              alt="Blockchain RBU Chapter"
-              className="h-7 w-7 rounded-full bg-white object-contain p-0.5"
-            />
+            <RbuCubeLogo className="h-6 w-6 shrink-0" />
             <span>BLOCKCHAIN RBU</span>
           </a>
 
