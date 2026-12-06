@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import GooeyNav, { GooeyNavItem } from "./GooeyNav";
 
 interface NavbarProps {
@@ -8,25 +9,36 @@ interface NavbarProps {
 }
 
 const ITEMS: GooeyNavItem[] = [
-  { label: "Home", href: "#" },
-  { label: "Gallery", href: "#club-gallery" },
-  { label: "About", href: "#about-story" },
-  { label: "Perks", href: "#member-advantages" },
-  { label: "Contact", href: "#footer" },
+  { label: "Home", href: "/" },
+  { label: "Gallery", href: "/#club-gallery" },
+  { label: "About", href: "/#about-story" },
+  { label: "Perks", href: "/#member-advantages" },
+  { label: "Contributors", href: "/contributors" },
+  { label: "Contact", href: "/#footer" },
 ];
 
 export default function Navbar({ inverted }: NavbarProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const pathname = usePathname();
+  const router = useRouter();
+  const isContributors = pathname === "/contributors";
+
+  const [activeIndex, setActiveIndex] = useState(isContributors ? 4 : 0);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
+    if (isContributors) {
+      setActiveIndex(4);
+      return;
+    }
+
     const sectionIds = ["club-gallery", "about-story", "member-advantages", "footer"];
+    const indexMap = [1, 2, 3, 5];
 
     const updateActive = () => {
       const scrollBottom = window.scrollY + window.innerHeight;
       const docHeight = document.documentElement.scrollHeight;
       if (docHeight - scrollBottom < 80) {
-        setActiveIndex(4);
+        setActiveIndex(5);
         return;
       }
 
@@ -38,7 +50,7 @@ export default function Navbar({ inverted }: NavbarProps) {
         if (!el) continue;
         const rect = el.getBoundingClientRect();
         if (rect.top <= probeY) {
-          next = i + 1;
+          next = indexMap[i];
         }
       }
 
@@ -48,16 +60,35 @@ export default function Navbar({ inverted }: NavbarProps) {
     updateActive();
     window.addEventListener("scroll", updateActive, { passive: true });
     return () => window.removeEventListener("scroll", updateActive);
-  }, []);
+  }, [isContributors]);
 
   const navigateTo = (index: number, item: GooeyNavItem) => {
     setActiveIndex(index);
     setMobileOpen(false);
-    if (item.href === "#") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else if (item.href?.startsWith("#")) {
-      const target = document.querySelector(item.href);
-      target?.scrollIntoView({ behavior: "smooth" });
+    const href = item.href || "/";
+
+    if (href === "/contributors") {
+      router.push("/contributors");
+      return;
+    }
+
+    if (href === "/") {
+      if (pathname !== "/") {
+        router.push("/");
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    if (href.startsWith("/#")) {
+      const hash = href.slice(1);
+      if (pathname !== "/") {
+        router.push(href);
+      } else {
+        const target = document.querySelector(hash);
+        target?.scrollIntoView({ behavior: "smooth" });
+      }
     }
   };
 
@@ -66,7 +97,7 @@ export default function Navbar({ inverted }: NavbarProps) {
       {/* Desktop Logo + GooeyNav (>= 768px) */}
       <div className="hidden items-center justify-center gap-3 md:flex">
         <a
-          href="#"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
             navigateTo(0, ITEMS[0]);
@@ -117,7 +148,7 @@ export default function Navbar({ inverted }: NavbarProps) {
           }`}
         >
           <a
-            href="#"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               navigateTo(0, ITEMS[0]);
