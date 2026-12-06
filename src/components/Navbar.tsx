@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import GooeyNav, { GooeyNavItem } from "./GooeyNav";
 
@@ -18,6 +18,7 @@ const ITEMS: GooeyNavItem[] = [
 ];
 
 function RbuCubeLogo({ className = "h-7 w-7" }: { className?: string }) {
+  const gradId = useId();
   return (
     <svg
       viewBox="0 0 200 200"
@@ -25,7 +26,7 @@ function RbuCubeLogo({ className = "h-7 w-7" }: { className?: string }) {
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="nav-rosette-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#22D3EE" />
           <stop offset="50%" stopColor="#38BDF8" />
           <stop offset="100%" stopColor="#2563EB" />
@@ -33,7 +34,7 @@ function RbuCubeLogo({ className = "h-7 w-7" }: { className?: string }) {
       </defs>
       <g
         fill="none"
-        stroke="url(#nav-rosette-grad)"
+        stroke={`url(#${gradId})`}
         strokeWidth="7"
         strokeLinecap="round"
         strokeLinejoin="round"
