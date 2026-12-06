@@ -63,8 +63,31 @@ export default function Navbar({ inverted }: NavbarProps) {
 
   return (
     <div className="fixed top-4 left-0 right-0 z-50 px-4 pointer-events-none sm:top-5">
-      {/* Desktop GooeyNav (>= 768px) */}
-      <div className="hidden justify-center md:flex">
+      {/* Desktop Logo + GooeyNav (>= 768px) */}
+      <div className="hidden items-center justify-center gap-3 md:flex">
+        <a
+          href="#"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateTo(0, ITEMS[0]);
+          }}
+          aria-label="Blockchain RBU Chapter Home"
+          className={`pointer-events-auto inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 backdrop-blur-xl transition-colors duration-300 ${
+            inverted
+              ? "border-white/15 bg-charcoal/70 text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
+              : "border-charcoal/10 bg-white/85 text-charcoal shadow-[0_12px_32px_rgba(9,9,11,0.08)]"
+          }`}
+        >
+          <img
+            src="/images/rbu-logo.png"
+            alt="Blockchain RBU Chapter"
+            className="h-7 w-7 rounded-full bg-white object-contain p-0.5"
+          />
+          <span className="font-mono text-xs font-bold tracking-[0.1em] uppercase">
+            RBU
+          </span>
+        </a>
+
         <div className="pointer-events-auto">
           <GooeyNav
             items={ITEMS}
@@ -99,9 +122,14 @@ export default function Navbar({ inverted }: NavbarProps) {
               e.preventDefault();
               navigateTo(0, ITEMS[0]);
             }}
-            className="font-mono text-xs font-bold tracking-[0.14em] uppercase"
+            className="inline-flex items-center gap-2.5 font-mono text-xs font-bold tracking-[0.14em] uppercase"
           >
-            BLOCKCHAIN RBU
+            <img
+              src="/images/rbu-logo.png"
+              alt="Blockchain RBU Chapter"
+              className="h-7 w-7 rounded-full bg-white object-contain p-0.5"
+            />
+            <span>BLOCKCHAIN RBU</span>
           </a>
 
           <button

@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Blockchain Club",
-  description: "Decentralized systems, protocol engineering, and open-source research.",
+  title: "Blockchain RBU — Student Web3 Chapter",
+  description: "Decentralized systems, protocol engineering, and open-source research at RBU.",
+  icons: {
+    icon: "/images/rbu-logo.png",
+    shortcut: "/images/rbu-logo.png",
+    apple: "/images/rbu-logo.png",
+  },
 };
 
 export default function RootLayout({
