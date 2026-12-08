@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 
 interface TeamLead {
-  id: string;
+  id: number;
   name: string;
   initials: string;
   role: string;
@@ -22,97 +22,161 @@ interface TeamLead {
 
 const TEAM_LEADS: TeamLead[] = [
   {
-    id: "01",
-    name: "Devansh",
-    initials: "DV",
+    id: 1,
+    name: "Anshul Shahu",
+    initials: "AS",
     role: "President",
-    department: "Leadership & Architecture",
+    department: "Chapter Leadership",
     shortBio:
-      "Directing chapter strategy, ecosystem partnerships, and full-stack Web3 engineering initiatives at RBU.",
+      "Directing overall chapter vision, ecosystem partnerships, and strategic initiatives at Blockchain RBU.",
     fullBio:
-      "Leads the Blockchain RBU chapter across technical research, industry partnerships, and flagship campus hackathons. Architects open-source club infrastructure and mentors student teams taking decentralized prototypes from whitepaper to mainnet.",
-    highlights: ["Protocol Strategy", "Full-Stack Web3", "Ecosystem Grants"],
+      "Leads the Blockchain RBU chapter across technical research, industry partnerships, and flagship campus events. Guides student cohorts from foundational Web3 concepts to shipping production-ready protocols.",
+    highlights: ["Chapter Strategy", "Partnerships", "Ecosystem Growth"],
     accent: "#38BDF8",
     linkedin: "https://linkedin.com",
     github: "https://github.com",
     instagram: "https://instagram.com",
   },
   {
-    id: "02",
-    name: "Aarav Sharma",
-    initials: "AS",
-    role: "Tech Lead",
-    department: "Systems & Zero-Knowledge",
+    id: 2,
+    name: "Yogen Jangle",
+    initials: "YJ",
+    role: "Vice President",
+    department: "Chapter Operations",
     shortBio:
-      "Leading weekly engineering jams, ZK-circuit labs, and campus validator node infrastructure.",
+      "Coordinating cross-functional teams, member onboarding, and chapter execution across all tracks.",
     fullBio:
-      "Oversees the technical curriculum and hands-on developer workshops at Blockchain RBU. Focuses on zero-knowledge proofs, rollup architectures, and helping student builders ship production-grade Rust and TypeScript tooling.",
-    highlights: ["ZK Circuits", "Rust & TypeScript", "Node Infrastructure"],
+      "Supports chapter governance, mentors domain leads, and ensures smooth execution across weekly workshops, research sprints, and inter-college Web3 collaborations.",
+    highlights: ["Team Alignment", "Member Onboarding", "Program Execution"],
     accent: "#0EA5E9",
     linkedin: "https://linkedin.com",
     github: "https://github.com",
     instagram: "https://instagram.com",
   },
   {
-    id: "03",
-    name: "Ananya Deshmukh",
-    initials: "AD",
-    role: "Smart Contract Lead",
-    department: "Solidity & Security",
+    id: 3,
+    name: "Yash Dudhabale",
+    initials: "YD",
+    role: "Event Lead",
+    department: "Events & Hackathons",
     shortBio:
-      "Running Solidity audit sprints, Foundry fuzzing workshops, and EVM protocol reviews.",
+      "Organizing campus hackathons, speaker summits, and 48-hour Web3 buildathons.",
     fullBio:
-      "Heads smart contract engineering and security research within the chapter. Organizes capture-the-flag security challenges, teaches gas-efficient Solidity patterns, and leads peer code reviews before hackathon submissions.",
-    highlights: ["Solidity & EVM", "Foundry Fuzzing", "Security Audits"],
+      "Plans and executes Blockchain RBU's flagship summits, buildathons, and hands-on coding jams—coordinating speakers, venues, judging panels, and logistics.",
+    highlights: ["Hackathons", "Speaker Summits", "Workshop Logistics"],
     accent: "#38BDF8",
     linkedin: "https://linkedin.com",
     github: "https://github.com",
     instagram: "https://instagram.com",
   },
   {
-    id: "04",
-    name: "Ishita Verma",
-    initials: "IV",
-    role: "Design Lead",
-    department: "Product & Visual Systems",
+    id: 4,
+    name: "Abhinay Nachankar",
+    initials: "AN",
+    role: "Technical Lead",
+    department: "Protocol & Engineering",
     shortBio:
-      "Crafting Web3 product interfaces, design systems, and the chapter's visual identity.",
+      "Heading smart contract labs, zero-knowledge workshops, and protocol research sessions.",
     fullBio:
-      "Shapes the visual language and user experience across every Blockchain RBU product and event. Partners closely with engineering squads during hackathons to turn complex cryptographic workflows into intuitive interfaces.",
-    highlights: ["Design Systems", "Web3 UX", "Motion & Brand"],
+      "Oversees the technical curriculum and developer mentorship at Blockchain RBU, covering Solidity, Rust, zero-knowledge circuits, and campus validator node infrastructure.",
+    highlights: ["Smart Contracts", "ZK Research", "Protocol Architecture"],
+    accent: "#0EA5E9",
+    linkedin: "https://linkedin.com",
+    github: "https://github.com",
+    instagram: "https://instagram.com",
+  },
+  {
+    id: 5,
+    name: "Aryan Nandanwar",
+    initials: "AN",
+    role: "Web Development Lead",
+    department: "Full-Stack & dApps",
+    shortBio:
+      "Architecting the chapter's web platforms, dApp frontends, and interactive Web3 tooling.",
+    fullBio:
+      "Leads full-stack web engineering for Blockchain RBU—building Next.js platforms, wallet-connected interfaces, and open-source developer templates for student teams.",
+    highlights: ["Next.js & TypeScript", "dApp Frontends", "Open Source"],
+    accent: "#38BDF8",
+    linkedin: "https://linkedin.com",
+    github: "https://github.com",
+    instagram: "https://instagram.com",
+  },
+  {
+    id: 6,
+    name: "Samruddhi Sawarkar",
+    initials: "SS",
+    role: "Publicity and Marketing Lead",
+    department: "Outreach & Growth",
+    shortBio:
+      "Driving campus outreach, partner campaigns, and event visibility across student communities.",
+    fullBio:
+      "Directs publicity campaigns, campus ambassador outreach, and strategic promotions to bring more student builders and sponsors into the Blockchain RBU ecosystem.",
+    highlights: ["Campaign Strategy", "Campus Outreach", "Partner Promotion"],
     accent: "#22D3EE",
     linkedin: "https://linkedin.com",
     github: "https://github.com",
     instagram: "https://instagram.com",
   },
   {
-    id: "05",
-    name: "Rohan Kulkarni",
-    initials: "RK",
-    role: "Operations Lead",
-    department: "Events & Logistics",
+    id: 7,
+    name: "Amit Kathare",
+    initials: "AK",
+    role: "Social Media Lead",
+    department: "Digital Presence",
     shortBio:
-      "Coordinating 48-hour buildathons, campus lab access, and global conference delegations.",
+      "Managing chapter social channels, event recaps, and real-time community updates.",
     fullBio:
-      "Manages chapter operations, hardware lab scheduling, and logistics for large-scale technical summits and buildathons. Ensures every workshop and hackathon squad has the infrastructure, mentors, and resources to ship.",
-    highlights: ["Hackathon Ops", "Hardware Lab", "Sponsor Relations"],
+      "Curates Blockchain RBU's digital presence across Instagram, LinkedIn, and X—sharing hackathon highlights, technical threads, and announcements with the broader Web3 community.",
+    highlights: ["Social Strategy", "Event Coverage", "Community Engagement"],
     accent: "#0EA5E9",
     linkedin: "https://linkedin.com",
     github: "https://github.com",
     instagram: "https://instagram.com",
   },
   {
-    id: "06",
-    name: "Kabir Patel",
-    initials: "KP",
-    role: "Community Lead",
-    department: "Growth & Partnerships",
+    id: 8,
+    name: "Aryan Patil",
+    initials: "AP",
+    role: "Creative Lead",
+    department: "Creative Direction",
     shortBio:
-      "Connecting student builders with founders, alumni mentors, and global Web3 ecosystems.",
+      "Shaping event themes, motion concepts, and visual storytelling for the chapter.",
     fullBio:
-      "Builds and nurtures the student developer community at RBU. Onboards new cohorts, coordinates speaker sessions with protocol founders, and connects active contributors to internships, bounties, and global conferences.",
-    highlights: ["Builder Onboarding", "Founder Talks", "Alumni Network"],
+      "Leads creative direction across Blockchain RBU's campaigns, event stage visuals, and media productions—blending technical aesthetics with memorable storytelling.",
+    highlights: ["Creative Direction", "Visual Storytelling", "Media Concepts"],
     accent: "#38BDF8",
+    linkedin: "https://linkedin.com",
+    github: "https://github.com",
+    instagram: "https://instagram.com",
+  },
+  {
+    id: 9,
+    name: "Mahi Bhoyar",
+    initials: "MB",
+    role: "Design Lead",
+    department: "UI/UX & Brand Systems",
+    shortBio:
+      "Crafting clean UI/UX systems, posters, and architectural brand assets for all initiatives.",
+    fullBio:
+      "Maintains the visual design system across Blockchain RBU's websites, event graphics, and hackathon pitch decks, ensuring crisp, modern Web3 product experiences.",
+    highlights: ["UI/UX Systems", "Brand Identity", "Figma & Prototyping"],
+    accent: "#22D3EE",
+    linkedin: "https://linkedin.com",
+    github: "https://github.com",
+    instagram: "https://instagram.com",
+  },
+  {
+    id: 10,
+    name: "Anish Kabra",
+    initials: "AK",
+    role: "Content Lead",
+    department: "Editorial & Documentation",
+    shortBio:
+      "Writing technical blogs, whitepaper summaries, and educational Web3 guides.",
+    fullBio:
+      "Heads editorial and technical writing at Blockchain RBU—producing developer guides, research digests, and clear documentation for workshops and open-source projects.",
+    highlights: ["Technical Writing", "Research Digests", "Documentation"],
+    accent: "#0EA5E9",
     linkedin: "https://linkedin.com",
     github: "https://github.com",
     instagram: "https://instagram.com",
@@ -126,9 +190,27 @@ function LeadPortrait({
   lead: TeamLead;
   large?: boolean;
 }) {
+  const [stage, setStage] = useState<"jpg" | "png" | "fallback">("jpg");
+
+  useEffect(() => {
+    setStage("jpg");
+  }, [lead.id]);
+
+  if (stage !== "fallback") {
+    const src = `/leads/${lead.id}.${stage}`;
+    return (
+      <img
+        src={src}
+        alt={`${lead.name} — ${lead.role}`}
+        loading={large ? "eager" : "lazy"}
+        onError={() => setStage((prev) => (prev === "jpg" ? "png" : "fallback"))}
+        className="h-full w-full object-cover object-center"
+      />
+    );
+  }
+
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#09090B]">
-      {/* Architectural grid + subtle light-blue radial accent */}
       <svg
         viewBox="0 0 320 360"
         className="h-full w-full"
@@ -154,7 +236,6 @@ function LeadPortrait({
           strokeOpacity="0.45"
           strokeWidth="1.2"
         />
-        {/* Clean minimalist silhouette */}
         <circle
           cx="160"
           cy="126"
@@ -172,7 +253,6 @@ function LeadPortrait({
         />
       </svg>
 
-      {/* Initials watermark */}
       <div
         className={`pointer-events-none absolute inset-0 flex items-center justify-center font-mono font-bold tracking-widest text-white/15 ${
           large ? "text-5xl" : "text-3xl"
@@ -205,16 +285,13 @@ export default function ContributorsPage() {
         <div className="relative z-10 mx-auto max-w-6xl">
           {/* Header */}
           <div className="max-w-3xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-electric">
-              {"// CHAPTER CONTRIBUTORS"}
-            </p>
-            <h1 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-charcoal sm:text-6xl">
+            <h1 className="text-4xl font-bold tracking-[-0.03em] text-charcoal sm:text-6xl">
               Club Team Leads
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-charcoal/75 sm:text-lg">
-              The core student leads driving protocol research, smart contract
-              engineering, design, and community at Blockchain RBU. Click any
-              card to view their full profile.
+              The 10 student leads driving leadership, engineering, design, and
+              community at Blockchain RBU. Click any card to view their full
+              profile.
             </p>
           </div>
 
@@ -227,20 +304,20 @@ export default function ContributorsPage() {
                 onClick={() => setSelectedLead(lead)}
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                transition={{ duration: 0.35, delay: idx * 0.04 }}
                 className="group flex flex-col overflow-hidden border border-charcoal/15 bg-white text-left transition-all duration-200 hover:-translate-y-1 hover:border-[#38BDF8] hover:shadow-[0_12px_36px_rgba(56,189,248,0.18)] focus-visible:outline-2 focus-visible:outline-electric"
               >
                 {/* Portrait Frame */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-charcoal/10">
+                <div className="relative aspect-[4/5] w-full overflow-hidden border-b border-charcoal/10 bg-[#09090B]">
                   <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
                     <LeadPortrait lead={lead} />
                   </div>
 
-                  <span className="absolute left-3.5 top-3.5 bg-[#38BDF8] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-black">
+                  <span className="absolute left-3.5 top-3.5 max-w-[75%] truncate bg-[#38BDF8] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-black">
                     {lead.role}
                   </span>
                   <span className="absolute right-3.5 top-3.5 border border-white/20 bg-black/75 px-2 py-0.5 font-mono text-[10px] text-white">
-                    #{lead.id}
+                    #{String(lead.id).padStart(2, "0")}
                   </span>
                 </div>
 
@@ -303,14 +380,14 @@ export default function ContributorsPage() {
               </button>
 
               {/* Left Side: Large Crisp Portrait + Role Accent Tag */}
-              <div className="relative aspect-[4/3] w-full shrink-0 border-b border-charcoal/15 md:aspect-auto md:w-5/12 md:border-b-0 md:border-r">
+              <div className="relative aspect-[4/5] w-full shrink-0 border-b border-charcoal/15 bg-[#09090B] md:aspect-[4/5] md:w-5/12 md:border-b-0 md:border-r">
                 <LeadPortrait lead={selectedLead} large />
-                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between border border-[#38BDF8]/60 bg-black/85 px-4 py-2.5 backdrop-blur-sm">
-                  <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#38BDF8]">
+                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-2 border border-[#38BDF8]/60 bg-black/85 px-4 py-2.5 backdrop-blur-sm">
+                  <span className="truncate font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#38BDF8]">
                     {selectedLead.role}
                   </span>
-                  <span className="font-mono text-[11px] text-white/65">
-                    #{selectedLead.id}
+                  <span className="shrink-0 font-mono text-[11px] text-white/65">
+                    #{String(selectedLead.id).padStart(2, "0")}
                   </span>
                 </div>
               </div>
