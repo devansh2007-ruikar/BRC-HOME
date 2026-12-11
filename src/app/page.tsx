@@ -32,7 +32,7 @@ export default function HomePage() {
       {/* 5. Left-to-Right Moving Gallery after About Our Club */}
       <MovingGallerySection />
 
-      {/* 6. Member Advantages — Why Join The Chapter? */}
+      {/* 6. Member Advantages - Why Join The Chapter? */}
       <MemberAdvantagesSection />
 
       {/* 6. Footer + Top & Bottom Bitcoin Logo Chains */}

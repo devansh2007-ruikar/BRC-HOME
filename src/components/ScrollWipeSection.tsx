@@ -12,9 +12,6 @@ const STATEMENT_LINES = [
   "we architect the open web",
 ];
 
-const STATEMENT_NOTE =
-  "Quiet systems that take the repeat work off your desk and keep the judgement calls with you.";
-
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const seg = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -28,7 +25,6 @@ export default function ScrollWipeSection({
   const leftBeamRef = useRef<HTMLDivElement>(null);
   const rightBeamRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
-  const noteRef = useRef<HTMLParagraphElement>(null);
   const onInvertRef = useRef(onInvertChange);
   onInvertRef.current = onInvertChange;
 
@@ -38,8 +34,7 @@ export default function ScrollWipeSection({
     const leftBeam = leftBeamRef.current;
     const rightBeam = rightBeamRef.current;
     const copy = copyRef.current;
-    const note = noteRef.current;
-    if (!track || !sheet || !leftBeam || !rightBeam || !copy || !note) return;
+    if (!track || !sheet || !leftBeam || !rightBeam || !copy) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lines = Array.from(copy.querySelectorAll<HTMLElement>(".psx-wipe-line"));
@@ -102,9 +97,6 @@ export default function ScrollWipeSection({
           const t = outCubic(seg(p, 0.22 + i * 0.07, 0.36 + i * 0.07));
           lines[i].style.clipPath = `inset(0 ${((1 - t) * 100).toFixed(1)}% 0 0)`;
         }
-
-        const noteAlpha = seg(p, 0.44, 0.54);
-        note.style.opacity = noteAlpha < 0.004 ? "0" : noteAlpha.toFixed(3);
 
         const copyAlpha = isMobile ? 1 : 1 - seg(p, 0.64, 0.72);
         copy.style.opacity = copyAlpha < 0.004 ? "0" : copyAlpha.toFixed(3);
@@ -216,13 +208,6 @@ export default function ScrollWipeSection({
                 {line}
               </span>
             ))}
-            <p
-              ref={noteRef}
-              style={{ opacity: 0 }}
-              className="mt-4 max-w-[44ch] font-mono text-xs leading-[1.6] text-white/70"
-            >
-              {STATEMENT_NOTE}
-            </p>
           </div>
         </div>
 

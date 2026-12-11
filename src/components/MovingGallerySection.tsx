@@ -346,11 +346,7 @@ export default function MovingGallerySection() {
 
       {/* Header matching reference layout */}
       <div className="relative z-10 mx-auto mb-12 max-w-6xl px-4 sm:mb-16 sm:px-8 lg:px-12">
-        <span className="font-mono text-xs tracking-[0.08em] text-electric">
-          [Gallery]
-        </span>
-
-        <div className="mt-4 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <h2 className="max-w-xl text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-charcoal sm:text-5xl">
             Moments That Move
             <br />

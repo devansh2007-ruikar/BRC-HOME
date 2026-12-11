@@ -159,7 +159,7 @@ function AboutMosaicWord() {
         drawWord(wordCanvas, "ABOUT OUR CLUB", fontFamily);
         wordTex.needsUpdate = true;
       })
-      .catch(() => {});
+      .catch(() => { });
 
     let raf = 0;
     let last = performance.now();
@@ -240,12 +240,8 @@ export default function AboutClubScrollSection() {
         id="about-story"
         className="relative z-10 mx-auto max-w-6xl scroll-mt-16 px-4 pb-24 pt-6 sm:px-8 lg:px-12"
       >
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-electric">
-          {"// CHAPTER ARCHITECTURE"}
-        </p>
-
         {/* Mechanical Split-Flap Board */}
-        <div className="mt-5 max-w-full overflow-hidden pb-2">
+        <div className="max-w-full overflow-hidden pb-2">
           <SplitFlapText
             words={["ABOUT CHAPTER", "RBU PROTOCOL", "OPEN INTERNET"]}
             flipDuration={0.11}
@@ -283,13 +279,14 @@ export default function AboutClubScrollSection() {
           </h2>
           <p className="mt-5 text-base leading-relaxed text-charcoal/80 sm:text-lg">
             We are the official student body at RBU dedicated to engineering and
-            researching decentralized systems—uniting weekly technical
+            researching decentralized systems - uniting weekly technical
             workshops, protocol reading groups, and 48-hour hackathon sprints.
           </p>
         </motion.div>
+        <br></br>
 
-        {/* Objective_01 & Objective_02 */}
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {/* Our Mission & Our Vision */}
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {OBJECTIVES.map((obj, idx) => (
             <motion.article
               key={obj.code}
@@ -297,25 +294,14 @@ export default function AboutClubScrollSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.1 }}
-              className="group flex flex-col justify-between rounded-xl border border-charcoal/15 bg-white/90 p-7 backdrop-blur-sm transition-colors duration-200 hover:border-electric sm:p-8"
+              className="group rounded-xl border border-charcoal/15 bg-white/90 p-6 backdrop-blur-sm transition-colors duration-200 hover:border-electric sm:p-8"
             >
-              <div>
-                <div className="mb-5 flex items-center justify-between border-b border-charcoal/10 pb-3.5">
-                  <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-charcoal">
-                    <span className="h-2 w-2 rounded-full bg-[#38BDF8]" />
-                    {obj.code}
-                  </span>
-                  <span className="rounded bg-[#E0F2FE] px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-electric">
-                    RBU CHAPTER
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold tracking-[-0.02em] text-charcoal">
-                  {obj.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-charcoal/75 sm:text-base">
-                  {obj.body}
-                </p>
-              </div>
+              <h3 className="text-2xl font-bold tracking-[-0.02em] text-charcoal">
+                {obj.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-charcoal/75 sm:text-base">
+                {obj.body}
+              </p>
             </motion.article>
           ))}
         </div>

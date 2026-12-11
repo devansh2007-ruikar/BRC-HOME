@@ -6,12 +6,12 @@ import SplitFlapText from "@/components/SplitFlapText";
 
 const OBJECTIVES = [
   {
-    code: "Objective_01",
+    code: "Objective 1",
     title: "Our Mission",
     body: "To build a vibrant ecosystem where students can learn, experiment, and innovate with decentralized technologies. We bridge the gap between academic theory and industry application through hands-on projects and rigorous technical research.",
   },
   {
-    code: "Objective_02",
+    code: "Objective 2",
     title: "Our Vision",
     body: "To be the leading student hub for Web3 innovation, producing world-class developers and leaders who will shape the consensus mechanisms, zero-knowledge systems, and protocols of the open internet.",
   },
@@ -27,9 +27,7 @@ export default function AboutChapterSection() {
 
       <div className="relative z-10 mx-auto max-w-6xl">
         {/* Eyebrow */}
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-electric">
-          {"// CHAPTER ARCHITECTURE"}
-        </p>
+
 
         {/* Split-Flap Mechanical Display Board */}
         <div className="mt-5 overflow-x-auto pb-2">
@@ -73,8 +71,8 @@ export default function AboutChapterSection() {
           </p>
         </motion.div>
 
-        {/* Objective_01 & Objective_02 Cards */}
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {/* Our Mission & Our Vision Cards */}
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {OBJECTIVES.map((obj, idx) => (
             <motion.article
               key={obj.code}
@@ -82,28 +80,18 @@ export default function AboutChapterSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.1 }}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-charcoal/15 bg-white/95 p-7 backdrop-blur-sm transition-colors duration-200 hover:border-electric sm:p-9"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-charcoal/15 bg-white/95 p-6 backdrop-blur-sm transition-colors duration-200 hover:border-electric sm:p-8"
             >
               <div>
-                <div className="mb-6 flex items-center justify-between border-b border-charcoal/10 pb-4">
-                  <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-charcoal">
-                    <span className="h-2 w-2 rounded-full bg-[#38BDF8]" />
-                    {obj.code}
-                  </span>
-                  <span className="rounded bg-[#38BDF8]/15 px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-electric">
-                    RBU CHAPTER
-                  </span>
-                </div>
-
                 <h3 className="text-2xl font-bold tracking-[-0.02em] text-charcoal">
                   {obj.title}
                 </h3>
-                <p className="mt-4 text-sm leading-relaxed text-charcoal/75 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-charcoal/75 sm:text-base">
                   {obj.body}
                 </p>
               </div>
 
-              <div className="mt-8 flex items-center justify-between pt-4 border-t border-charcoal/10 font-mono text-[11px] text-charcoal/50">
+              <div className="mt-6 flex items-center justify-between border-t border-charcoal/10 pt-3.5 font-mono text-[11px] text-charcoal/50">
                 <span>STATUS: ACTIVE</span>
                 <span className="text-electric transition-transform duration-200 group-hover:translate-x-1">
                   0{idx + 1} &rarr;

@@ -489,7 +489,7 @@ export function PrismHeroScrollShowcase({
   portalWord = "PROTOCOL",
   projects = DEFAULT_PROJECTS,
   statement = DEFAULT_STATEMENT,
-  statementNote = "Quiet systems that take the repeat work off your desk and keep the judgement calls with you.",
+  statementNote = "",
   services = DEFAULT_SERVICES,
   accent = "#0EA5E9",
   scrollLength = 800,
@@ -715,7 +715,7 @@ export function PrismHeroScrollShowcase({
         portal.tex.needsUpdate =
         wall.tex.needsUpdate =
         ghost.tex.needsUpdate =
-          true
+        true
     }
 
     const prismGeo = buildPrismGeometry()
@@ -871,12 +871,12 @@ export function PrismHeroScrollShowcase({
         .then(() => {
           if (!dead) redrawWords()
         })
-        .catch(() => {})
+        .catch(() => { })
       document.fonts.ready
         .then(() => {
           if (!dead) redrawWords()
         })
-        .catch(() => {})
+        .catch(() => { })
     }
 
     const mo = new MutationObserver(() => {
@@ -1238,13 +1238,13 @@ export function PrismHeroScrollShowcase({
         grid = 1.6
       }
       const cl = reduce || first ? 1 : Math.min(1, dt * 5)
-      ;(bu.uBg.value as THREE.Color).lerp(targetBg, cl)
-      ;(bu.uGlow.value as THREE.Color).lerp(targetGlow, cl)
-      ;(bu.uAccent.value as THREE.Color).lerp(targetAccent, cl)
+        ; (bu.uBg.value as THREE.Color).lerp(targetBg, cl)
+        ; (bu.uGlow.value as THREE.Color).lerp(targetGlow, cl)
+        ; (bu.uAccent.value as THREE.Color).lerp(targetAccent, cl)
       bu.uLit.value = lerp(bu.uLit.value as number, lit, cl)
       bu.uGrid.value = lerp(bu.uGrid.value as number, grid, cl)
       bu.uTime.value = reduce ? 0 : time
-      ;(bu.uOffset.value as THREE.Vector2).set(p * 14 + mxS * 0.25 + camPos.x * 0.35, -myS * 0.25 + p * 3)
+        ; (bu.uOffset.value as THREE.Vector2).set(p * 14 + mxS * 0.25 + camPos.x * 0.35, -myS * 0.25 + p * 3)
       wallColor.copy(bu.uAccent.value as THREE.Color).lerp(INK, 0.35)
 
       if (tickRef.current) tickRef.current.style.top = `${(p * 100).toFixed(2)}%`
