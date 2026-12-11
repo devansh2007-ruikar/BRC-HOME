@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
+import Image from "next/image";
 
 interface GalleryCard {
   id: string;
@@ -19,76 +20,55 @@ function getCleanFileName(src: string): string {
 const ROW_ONE: GalleryCard[] = [
   {
     id: "r1-1",
-    image: "/images/gallery/1.jpg",
-    aspect: "376 / 815",
+    image: "/images/gallery/President.jpg",
+    aspect: "780 / 780",
     accent: "#38BDF8",
     variant: "horizon",
   },
   {
     id: "r1-2",
-    image: "/images/gallery/4.jpg",
-    aspect: "760 / 403",
+    image: "/images/gallery/Aryan Creative Lead.jpg",
+    aspect: "1170 / 780",
     accent: "#0EA5E9",
     variant: "nodes",
   },
   {
     id: "r1-3",
-    image: "/images/gallery/2.jpg",
-    aspect: "367 / 544",
+    image: "/images/gallery/Yash_Dudhabale(Events_Lead).jpg",
+    aspect: "520 / 780",
     accent: "#38BDF8",
     variant: "beams",
   },
   {
     id: "r1-4",
-    image: "/images/gallery/7.jpg",
-    aspect: "739 / 415",
+    image: "/images/gallery/Samruddhi Sawarkar (Publicity and Marketing Lead).jpg",
+    aspect: "1170 / 780",
     accent: "#22D3EE",
     variant: "rings",
-  },
-  {
-    id: "r1-5",
-    image: "/images/gallery/3.jpg",
-    aspect: "495 / 619",
-    accent: "#38BDF8",
-    variant: "mesh",
   },
 ];
 
 const ROW_TWO: GalleryCard[] = [
   {
     id: "r2-1",
-    image: "/images/gallery/9.jpg",
-    aspect: "640 / 359",
+    image: "/images/gallery/Aryan_Nandanwar(Web Dev. Lead).jpg",
+    aspect: "1075 / 716",
     accent: "#0EA5E9",
     variant: "grid",
   },
   {
     id: "r2-2",
-    image: "/images/gallery/5.jpg",
-    aspect: "494 / 619",
+    image: "/images/gallery/IMG_3375.jpg",
+    aspect: "585 / 780",
     accent: "#38BDF8",
     variant: "mesh",
   },
   {
     id: "r2-3",
-    image: "/images/gallery/6.jpg",
-    aspect: "250 / 375",
+    image: "/images/gallery/Amit R. Kathare(Social Media Lead).jpg",
+    aspect: "716 / 699",
     accent: "#22D3EE",
     variant: "nodes",
-  },
-  {
-    id: "r2-4",
-    image: "/images/gallery/8.jpg",
-    aspect: "365 / 547",
-    accent: "#38BDF8",
-    variant: "horizon",
-  },
-  {
-    id: "r2-5",
-    image: "/images/gallery/10.jpg",
-    aspect: "455 / 674",
-    accent: "#0EA5E9",
-    variant: "beams",
   },
 ];
 
@@ -263,8 +243,19 @@ function CardVisual({
   );
 }
 
-function MarqueeCard({ card }: { card: GalleryCard }) {
-  const [imgFailed, setImgFailed] = useState(false);
+function MarqueeCard({
+  card,
+  imgLoaded,
+  imgFailed,
+  onLoad,
+  onError,
+}: {
+  card: GalleryCard;
+  imgLoaded: boolean;
+  imgFailed: boolean;
+  onLoad: (src: string) => void;
+  onError: (src: string) => void;
+}) {
   const fileName = getCleanFileName(card.image);
 
   return (
@@ -272,15 +263,32 @@ function MarqueeCard({ card }: { card: GalleryCard }) {
       style={{ aspectRatio: card.aspect }}
       className="group/card relative h-[200px] shrink-0 overflow-hidden rounded-2xl border border-charcoal/15 bg-white shadow-sm transition-colors duration-300 hover:border-electric sm:h-[260px]"
     >
-      <div className="h-full w-full transition-transform duration-500 ease-out group-hover/card:scale-105">
+      <div className="relative h-full w-full transition-transform duration-500 ease-out group-hover/card:scale-105">
+        {!imgLoaded && !imgFailed && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 animate-pulse bg-gradient-to-br from-charcoal/10 via-sky-200/40 to-charcoal/10"
+          />
+        )}
         {!imgFailed ? (
-          <img
+          <Image
             src={card.image}
             alt={fileName}
-            loading="lazy"
+            fill
+            sizes="(max-width: 640px) 300px, 400px"
+            quality={80}
+            loading="eager"
+            decoding="async"
             draggable={false}
-            onError={() => setImgFailed(true)}
-            className="h-full w-full object-cover object-top"
+            onLoad={() => {
+              if (!imgLoaded) onLoad(card.image);
+            }}
+            onError={() => {
+              if (!imgFailed) onError(card.image);
+            }}
+            className={`object-cover object-top transition-opacity duration-300 ${
+              imgLoaded ? "opacity-100" : "opacity-0"
+            }`}
           />
         ) : (
           <CardVisual variant={card.variant} accent={card.accent} />
@@ -299,9 +307,17 @@ function MarqueeCard({ card }: { card: GalleryCard }) {
 function MarqueeRow({
   cards,
   durationSec,
+  loadedImages,
+  failedImages,
+  onImageLoad,
+  onImageError,
 }: {
   cards: GalleryCard[];
   durationSec: number;
+  loadedImages: Record<string, boolean>;
+  failedImages: Record<string, boolean>;
+  onImageLoad: (src: string) => void;
+  onImageError: (src: string) => void;
 }) {
   // Repeat each base set twice so 50% of the track exceeds ultrawide viewports
   const base = [...cards, ...cards];
@@ -314,7 +330,14 @@ function MarqueeRow({
         className="mg-track flex shrink-0 items-stretch gap-4 pr-4 group-hover:[animation-play-state:paused]"
       >
         {repeated.map((card, index) => (
-          <MarqueeCard key={`${card.id}-${index}`} card={card} />
+          <MarqueeCard
+            key={`${card.id}-${index}`}
+            card={card}
+            imgLoaded={!!loadedImages[card.image]}
+            imgFailed={!!failedImages[card.image]}
+            onLoad={onImageLoad}
+            onError={onImageError}
+          />
         ))}
       </div>
     </div>
@@ -322,6 +345,17 @@ function MarqueeRow({
 }
 
 export default function MovingGallerySection() {
+  const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
+  const handleImageLoad = useCallback((src: string) => {
+    setLoadedImages((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
+  }, []);
+
+  const handleImageError = useCallback((src: string) => {
+    setFailedImages((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
+  }, []);
+
   return (
     <section
       id="moving-gallery"
@@ -362,8 +396,22 @@ export default function MovingGallerySection() {
 
       {/* Two Left-to-Right Moving Rows */}
       <div className="relative z-10 flex flex-col gap-4">
-        <MarqueeRow cards={ROW_ONE} durationSec={64} />
-        <MarqueeRow cards={ROW_TWO} durationSec={76} />
+        <MarqueeRow
+          cards={ROW_ONE}
+          durationSec={64}
+          loadedImages={loadedImages}
+          failedImages={failedImages}
+          onImageLoad={handleImageLoad}
+          onImageError={handleImageError}
+        />
+        <MarqueeRow
+          cards={ROW_TWO}
+          durationSec={76}
+          loadedImages={loadedImages}
+          failedImages={failedImages}
+          onImageLoad={handleImageLoad}
+          onImageError={handleImageError}
+        />
       </div>
     </section>
   );

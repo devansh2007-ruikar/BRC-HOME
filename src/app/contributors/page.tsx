@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
@@ -191,21 +192,44 @@ function LeadPortrait({
   large?: boolean;
 }) {
   const [stage, setStage] = useState<"jpg" | "png" | "fallback">("jpg");
+  const [imgLoaded, setImgLoaded] = useState(false);
 
   useEffect(() => {
     setStage("jpg");
+    setImgLoaded(false);
   }, [lead.id]);
 
   if (stage !== "fallback") {
     const src = `/leads/${lead.id}.${stage}`;
     return (
-      <img
-        src={src}
-        alt={`${lead.name} - ${lead.role}`}
-        loading={large ? "eager" : "lazy"}
-        onError={() => setStage((prev) => (prev === "jpg" ? "png" : "fallback"))}
-        className="h-full w-full object-cover object-center"
-      />
+      <div className="relative h-full w-full">
+        {!imgLoaded && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 animate-pulse bg-gradient-to-br from-charcoal/10 via-sky-200/30 to-charcoal/10"
+          />
+        )}
+        <Image
+          src={src}
+          alt={`${lead.name} - ${lead.role}`}
+          fill
+          sizes={
+            large
+              ? "(max-width: 768px) 100vw, 420px"
+              : "(max-width: 640px) 100vw, 320px"
+          }
+          priority={large}
+          quality={85}
+          onLoad={() => setImgLoaded(true)}
+          onError={() => {
+            setImgLoaded(false);
+            setStage((prev) => (prev === "jpg" ? "png" : "fallback"));
+          }}
+          className={`object-cover object-center transition-opacity duration-500 ${
+            imgLoaded ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      </div>
     );
   }
 
