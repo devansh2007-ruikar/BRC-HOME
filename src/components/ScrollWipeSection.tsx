@@ -63,7 +63,7 @@ export default function ScrollWipeSection({
 
       const isMobile = window.innerWidth < 768;
       const wipe = 1 - Math.pow(1 - seg(p, 0.01, isMobile ? 0.35 : 0.24), 2);
-      const hole = isMobile ? 0 : smooth(seg(p, 0.84, 0.98));
+      const hole = isMobile ? 0 : smooth(seg(p, 0.78, 0.92));
       const sheetOn = wipe > 0 && hole < 1;
 
       sheet.style.visibility = sheetOn ? "visible" : "hidden";

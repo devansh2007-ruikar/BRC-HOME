@@ -301,65 +301,58 @@ export default function GallerySection() {
           </div>
         </div>
 
-        {/* Asymmetric Bento Gallery Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 gap-5 md:grid-cols-3"
-        >
-          <AnimatePresence mode="popLayout">
-            {visibleItems.map((item) => (
-              <motion.button
-                key={item.id}
-                layout
-                type="button"
-                onClick={() => setSelected(item)}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.3 }}
-                className={`group relative flex flex-col overflow-hidden rounded-xl border border-charcoal/15 bg-white text-left transition-colors duration-200 hover:border-electric ${item.span}`}
-              >
-                {/* Visual Canvas / Replace with <img src="..." /> anytime */}
-                <div className="relative flex-1 w-full overflow-hidden">
-                  <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
-                    <ArtworkPattern
-                      pattern={item.pattern}
-                      accent={item.accent}
-                    />
-                  </div>
-
-                  {/* Top-left index & category badge */}
-                  <div className="absolute left-3.5 top-3.5 flex items-center gap-2">
-                    <span className="rounded bg-[#38BDF8] px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-black">
-                      {item.id}
-                    </span>
-                    <span className="rounded border border-white/20 bg-black/75 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white backdrop-blur-sm">
-                      {item.category}
-                    </span>
-                  </div>
+        {/* Asymmetric Bento Gallery Grid (GPU-only transitions, no layout thrashing) */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {visibleItems.map((item, idx) => (
+            <motion.button
+              key={`${filter}-${item.id}`}
+              type="button"
+              onClick={() => setSelected(item)}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.24, delay: idx * 0.04, ease: "easeOut" }}
+              className={`group relative flex flex-col overflow-hidden rounded-xl border border-charcoal/15 bg-white text-left transition-colors duration-200 hover:border-electric will-change-transform ${item.span}`}
+            >
+              {/* Visual Canvas */}
+              <div className="relative flex-1 w-full overflow-hidden">
+                <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+                  <ArtworkPattern
+                    pattern={item.pattern}
+                    accent={item.accent}
+                  />
                 </div>
 
-                {/* Caption Bar */}
-                <div className="flex items-center justify-between gap-4 border-t border-charcoal/10 bg-white px-4 py-3.5">
-                  <div>
-                    <h3 className="text-sm font-semibold tracking-tight text-charcoal sm:text-base">
-                      {item.title}
-                    </h3>
-                    <p className="mt-0.5 font-mono text-[11px] text-charcoal/55">
-                      {item.date} &middot; {item.location}
-                    </p>
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="flex h-12 w-12 aspect-square shrink-0 items-center justify-center rounded-full border border-charcoal/15 font-mono text-[11px] font-medium text-charcoal transition-colors duration-200 group-hover:border-electric group-hover:bg-electric group-hover:text-white"
-                  >
-                    View
+                {/* Top-left index & category badge */}
+                <div className="absolute left-3.5 top-3.5 flex items-center gap-2">
+                  <span className="rounded bg-[#38BDF8] px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-black">
+                    {item.id}
+                  </span>
+                  <span className="rounded border border-white/20 bg-black/75 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white backdrop-blur-sm">
+                    {item.category}
                   </span>
                 </div>
-              </motion.button>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+              </div>
+
+              {/* Caption Bar */}
+              <div className="flex items-center justify-between gap-4 border-t border-charcoal/10 bg-white px-4 py-3.5">
+                <div>
+                  <h3 className="text-sm font-semibold tracking-tight text-charcoal sm:text-base">
+                    {item.title}
+                  </h3>
+                  <p className="mt-0.5 font-mono text-[11px] text-charcoal/55">
+                    {item.date} &middot; {item.location}
+                  </p>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-charcoal/15 font-mono text-sm text-charcoal transition-colors duration-200 group-hover:border-electric group-hover:bg-electric group-hover:text-white"
+                >
+                  &nearr;
+                </span>
+              </div>
+            </motion.button>
+          ))}
+        </div>
       </div>
 
       {/* Lightbox Modal */}
