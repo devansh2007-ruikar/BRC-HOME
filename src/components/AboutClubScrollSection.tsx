@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import SplitFlapText from "@/components/SplitFlapText";
@@ -204,6 +204,7 @@ function AboutMosaicWord() {
 
 export default function AboutClubScrollSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [joinClosed, setJoinClosed] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -318,6 +319,33 @@ export default function AboutClubScrollSection() {
               </div>
             </motion.article>
           ))}
+        </div>
+
+        {/* Join Button at bottom of About Chapter */}
+        <div className="mt-12 flex flex-col items-start gap-3">
+          <button
+            type="button"
+            onClick={() => setJoinClosed(true)}
+            className={`inline-flex min-h-[48px] items-center gap-3 rounded-full border px-7 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-200 ${
+              joinClosed
+                ? "border-charcoal/25 bg-white/80 text-charcoal/65 cursor-default"
+                : "border-charcoal bg-charcoal text-white hover:border-[#38BDF8] hover:bg-[#38BDF8] hover:text-black"
+            }`}
+          >
+            <span
+              className={`h-2 w-2 rounded-full ${
+                joinClosed ? "bg-charcoal/40" : "bg-[#38BDF8]"
+              }`}
+              aria-hidden="true"
+            />
+            <span>{joinClosed ? "Closed" : "Join Chapter"}</span>
+          </button>
+
+          {joinClosed && (
+            <p className="font-mono text-xs text-charcoal/70">
+              Registrations are currently closed. Stay tuned for the next cohort.
+            </p>
+          )}
         </div>
       </div>
     </motion.section>

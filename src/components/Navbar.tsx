@@ -14,7 +14,6 @@ const ITEMS: GooeyNavItem[] = [
   { label: "About", href: "/#about-story" },
   { label: "Perks", href: "/#member-advantages" },
   { label: "Contributors", href: "/contributors" },
-  { label: "Contact", href: "/#footer" },
 ];
 
 function RbuCubeLogo({ className = "h-7 w-7" }: { className?: string }) {
@@ -64,14 +63,14 @@ export default function Navbar({ inverted }: NavbarProps) {
       return;
     }
 
-    const sectionIds = ["club-gallery", "about-story", "member-advantages", "footer"];
-    const indexMap = [1, 2, 3, 5];
+    const sectionIds = ["club-gallery", "about-story", "member-advantages"];
+    const indexMap = [1, 2, 3];
 
     const updateActive = () => {
       const scrollBottom = window.scrollY + window.innerHeight;
       const docHeight = document.documentElement.scrollHeight;
       if (docHeight - scrollBottom < 80) {
-        setActiveIndex(5);
+        setActiveIndex(3);
         return;
       }
 
