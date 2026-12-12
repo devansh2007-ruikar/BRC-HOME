@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import CryptoLogoBar from "@/components/CryptoLogoBar";
 
 const ADVANTAGES = [
   {
@@ -49,6 +50,8 @@ export default function MemberAdvantagesSection() {
       className="relative z-10 w-full border-t border-charcoal/10 bg-paper pb-16 sm:pb-24"
     >
       <div className="pointer-events-none absolute inset-0 bg-architectural-grid mask-radial-fade" />
+
+      <CryptoLogoBar direction="left" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 pt-14 sm:px-8 sm:pt-20 lg:px-12">
         {/* Header */}

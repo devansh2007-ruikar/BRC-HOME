@@ -3,7 +3,8 @@
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import * as THREE from "three";
-import LogoLoop, { type LogoItem } from "@/components/LogoLoop";
+import LogoLoop from "@/components/LogoLoop";
+import { CRYPTO_ECOSYSTEM_LOGOS } from "@/components/CryptoLogoBar";
 
 const VERT_UV = /* glsl */ `
 varying vec2 vUv;
@@ -189,75 +190,6 @@ function FooterMosaicTitle() {
   );
 }
 
-const BITCOIN_CHAIN_LOGOS: LogoItem[] = [
-  {
-    title: "Bitcoin",
-    hoverColor: "#F7931A",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <circle cx="16" cy="16" r="14" />
-        <path
-          d="M13.5 9.5v13M16.5 9.5v13M11.5 11.5h5.8c2.2 0 3.7 1.1 3.7 2.8 0 1.4-1 2.3-2.5 2.6 1.8.3 2.9 1.4 2.9 3 0 1.9-1.6 3.1-4 3.1h-5.9M13.5 16.8h4.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
-  },
-  {
-    title: "Lightning",
-    hoverColor: "#38BDF8",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="currentColor">
-        <path d="M17.5 3L7 17.5h7.5L12.5 29L25 14.5h-7.5L17.5 3Z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Taproot",
-    hoverColor: "#0EA5E9",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="2">
-        <polygon points="16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5" />
-        <circle cx="16" cy="16" r="4" />
-      </svg>
-    ),
-  },
-  {
-    title: "Satoshi",
-    hoverColor: "#F7931A",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <path d="M16 5v22M9 11h14M9 16h14M9 21h14" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
-    title: "SegWit",
-    hoverColor: "#38BDF8",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="2">
-        <rect x="5" y="7" width="9" height="18" rx="2" />
-        <rect x="18" y="7" width="9" height="18" rx="2" />
-      </svg>
-    ),
-  },
-  {
-    title: "Bitcoin Core",
-    hoverColor: "#F7931A",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="1.9">
-        <circle cx="16" cy="16" r="13" strokeDasharray="4 3" />
-        <path
-          d="M14 10.5v11M16.5 10.5v11M12 12.2h4.8c1.8 0 3 .9 3 2.3 0 1.1-.8 1.9-2 2.1 1.5.3 2.4 1.2 2.4 2.5 0 1.6-1.3 2.6-3.3 2.6H12M14 16.6h3.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
-  },
-];
-
 const PLATFORM_LINKS = [
   { label: "Home", href: "/" },
   { label: "Gallery", href: "/#club-gallery" },
@@ -272,18 +204,18 @@ export default function FooterSection() {
       id="footer"
       className="relative z-10 w-full border-t border-charcoal/15 bg-black text-white"
     >
-      {/* Top Bitcoin Logo Chain */}
-      <div className="border-b border-white/10 bg-black py-4">
+      {/* Top Colorful Crypto Logo Chain */}
+      <div className="pointer-events-none border-b border-white/10 bg-black py-4">
         <LogoLoop
-          logos={BITCOIN_CHAIN_LOGOS}
+          logos={CRYPTO_ECOSYSTEM_LOGOS}
           speed={85}
           direction="left"
           logoHeight={24}
-          gap={52}
-          hoverSpeed={0}
-          scaleOnHover
+          gap={48}
+          pauseOnHover={false}
+          draggable={false}
           labels="inline"
-          ariaLabel="Bitcoin protocol chain top"
+          ariaLabel="Crypto ecosystems and protocols top"
         />
       </div>
 
@@ -451,6 +383,21 @@ export default function FooterSection() {
 
       {/* Large BLOCKCHAIN RBU Mosaic Title */}
       <FooterMosaicTitle />
+
+      {/* Bottom Colorful Crypto Logo Chain */}
+      <div className="pointer-events-none border-t border-white/10 bg-black py-4">
+        <LogoLoop
+          logos={CRYPTO_ECOSYSTEM_LOGOS}
+          speed={85}
+          direction="right"
+          logoHeight={24}
+          gap={48}
+          pauseOnHover={false}
+          draggable={false}
+          labels="inline"
+          ariaLabel="Crypto ecosystems and protocols bottom"
+        />
+      </div>
     </footer>
   );
 }

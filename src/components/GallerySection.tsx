@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import CryptoLogoBar from "@/components/CryptoLogoBar";
 
 type Category = "All" | "Hackathons" | "Workshops" | "Research";
 
@@ -255,9 +256,11 @@ export default function GallerySection() {
   return (
     <section
       id="next-content"
-      className="relative z-10 min-h-screen w-full bg-paper pt-20 pb-14 md:-mt-[135vh] md:pt-[36vh] md:pb-16"
+      className="relative z-10 min-h-screen w-full bg-paper pt-20 pb-0 md:-mt-[135vh] md:pt-[36vh]"
     >
       <div className="pointer-events-none absolute inset-0 bg-architectural-grid mask-radial-fade" />
+
+      <CryptoLogoBar direction="left" className="mb-10 sm:mb-14" />
 
       <div
         id="club-gallery"
@@ -345,15 +348,27 @@ export default function GallerySection() {
                 </div>
                 <span
                   aria-hidden="true"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-charcoal/15 font-mono text-sm text-charcoal transition-colors duration-200 group-hover:border-electric group-hover:bg-electric group-hover:text-white"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-charcoal/15 text-charcoal transition-colors duration-200 group-hover:border-electric group-hover:bg-electric group-hover:text-white"
                 >
-                  &nearr;
+                  <svg
+                    viewBox="0 0 16 16"
+                    className="h-3.5 w-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5" />
+                  </svg>
                 </span>
               </div>
             </motion.button>
           ))}
         </div>
       </div>
+
+      <CryptoLogoBar direction="right" className="mt-14" />
 
       {/* Lightbox Modal */}
       <AnimatePresence>
