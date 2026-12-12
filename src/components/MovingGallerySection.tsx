@@ -14,7 +14,7 @@ interface GalleryCard {
 function getCleanFileName(src: string): string {
   const file = src.split("?")[0].split("/").pop() || "";
   const withoutExt = file.replace(/\.[^/.]+$/, "");
-  return withoutExt.replace(/[-_]+/g, " ").trim();
+  return withoutExt.replace(/[-_]+/g, " ").replace(/\(\s+/g, "(").trim();
 }
 
 const ROW_ONE: GalleryCard[] = [
@@ -69,6 +69,13 @@ const ROW_TWO: GalleryCard[] = [
     aspect: "716 / 699",
     accent: "#22D3EE",
     variant: "nodes",
+  },
+  {
+    id: "r2-4",
+    image: "/images/gallery/Abhinay Nachankar ( Technical Lead).jpg",
+    aspect: "2800 / 4200",
+    accent: "#38BDF8",
+    variant: "horizon",
   },
 ];
 
