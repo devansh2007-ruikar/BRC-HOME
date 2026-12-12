@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Blockchain RBU — Student Web3 Chapter",
+  title: "Blockchain RBU - Student Web3 Chapter",
   description: "Decentralized systems, protocol engineering, and open-source research at RBU.",
   icons: {
     icon: "/images/rbu-logo.png",

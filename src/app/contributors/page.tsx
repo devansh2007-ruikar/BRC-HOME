@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
@@ -62,7 +63,7 @@ const TEAM_LEADS: TeamLead[] = [
     shortBio:
       "Organizing campus hackathons, speaker summits, and 48-hour Web3 buildathons.",
     fullBio:
-      "Plans and executes Blockchain RBU's flagship summits, buildathons, and hands-on coding jams—coordinating speakers, venues, judging panels, and logistics.",
+      "Plans and executes Blockchain RBU's flagship summits, buildathons, and hands-on coding jams - coordinating speakers, venues, judging panels, and logistics.",
     highlights: ["Hackathons", "Speaker Summits", "Workshop Logistics"],
     accent: "#38BDF8",
     linkedin: "https://www.linkedin.com/in/yash-dudhabale-33a4b6340/",
@@ -94,7 +95,7 @@ const TEAM_LEADS: TeamLead[] = [
     shortBio:
       "Architecting the chapter's web platforms, dApp frontends, and interactive Web3 tooling.",
     fullBio:
-      "Leads full-stack web engineering for Blockchain RBU—building Next.js platforms, wallet-connected interfaces, and open-source developer templates for student teams.",
+      "Leads full-stack web engineering for Blockchain RBU - building Next.js platforms, wallet-connected interfaces, and open-source developer templates for student teams.",
     highlights: ["Next.js & TypeScript", "dApp Frontends", "Open Source"],
     accent: "#38BDF8",
     linkedin: "https://www.linkedin.com/in/aryan-nandanwar",
@@ -126,7 +127,7 @@ const TEAM_LEADS: TeamLead[] = [
     shortBio:
       "Managing chapter social channels, event recaps, and real-time community updates.",
     fullBio:
-      "Curates Blockchain RBU's digital presence across Instagram, LinkedIn, and X—sharing hackathon highlights, technical threads, and announcements with the broader Web3 community.",
+      "Curates Blockchain RBU's digital presence across Instagram, LinkedIn, and X - sharing hackathon highlights, technical threads, and announcements with the broader Web3 community.",
     highlights: ["Social Strategy", "Event Coverage", "Community Engagement"],
     accent: "#0EA5E9",
     linkedin: "https://www.linkedin.com/in/amitrkathare",
@@ -142,7 +143,7 @@ const TEAM_LEADS: TeamLead[] = [
     shortBio:
       "Shaping event themes, motion concepts, and visual storytelling for the chapter.",
     fullBio:
-      "Leads creative direction across Blockchain RBU's campaigns, event stage visuals, and media productions—blending technical aesthetics with memorable storytelling.",
+      "Leads creative direction across Blockchain RBU's campaigns, event stage visuals, and media productions - blending technical aesthetics with memorable storytelling.",
     highlights: ["Creative Direction", "Visual Storytelling", "Media Concepts"],
     accent: "#38BDF8",
     linkedin: "https://www.linkedin.com/in/aryan-patil-b088b6250/",
@@ -174,7 +175,7 @@ const TEAM_LEADS: TeamLead[] = [
     shortBio:
       "Writing technical blogs, whitepaper summaries, and educational Web3 guides.",
     fullBio:
-      "Heads editorial and technical writing at Blockchain RBU—producing developer guides, research digests, and clear documentation for workshops and open-source projects.",
+      "Heads editorial and technical writing at Blockchain RBU - producing developer guides, research digests, and clear documentation for workshops and open-source projects.",
     highlights: ["Technical Writing", "Research Digests", "Documentation"],
     accent: "#0EA5E9",
     linkedin: "https://www.linkedin.com/in/anish-kabra-083459273?utm_source=share_via&utm_content=profile&utm_medium=member_android",
@@ -191,21 +192,44 @@ function LeadPortrait({
   large?: boolean;
 }) {
   const [stage, setStage] = useState<"jpg" | "png" | "fallback">("jpg");
+  const [imgLoaded, setImgLoaded] = useState(false);
 
   useEffect(() => {
     setStage("jpg");
+    setImgLoaded(false);
   }, [lead.id]);
 
   if (stage !== "fallback") {
     const src = `/leads/${lead.id}.${stage}`;
     return (
-      <img
-        src={src}
-        alt={`${lead.name} — ${lead.role}`}
-        loading={large ? "eager" : "lazy"}
-        onError={() => setStage((prev) => (prev === "jpg" ? "png" : "fallback"))}
-        className="h-full w-full object-cover object-center"
-      />
+      <div className="relative h-full w-full">
+        {!imgLoaded && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 animate-pulse bg-gradient-to-br from-charcoal/10 via-sky-200/30 to-charcoal/10"
+          />
+        )}
+        <Image
+          src={src}
+          alt={`${lead.name} - ${lead.role}`}
+          fill
+          sizes={
+            large
+              ? "(max-width: 768px) 100vw, 420px"
+              : "(max-width: 640px) 100vw, 320px"
+          }
+          priority={large}
+          quality={85}
+          onLoad={() => setImgLoaded(true)}
+          onError={() => {
+            setImgLoaded(false);
+            setStage((prev) => (prev === "jpg" ? "png" : "fallback"));
+          }}
+          className={`object-cover object-center transition-opacity duration-500 ${
+            imgLoaded ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      </div>
     );
   }
 
@@ -359,7 +383,7 @@ export default function ContributorsPage() {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
             role="dialog"
             aria-modal="true"
-            aria-label={`${selectedLead.name} — ${selectedLead.role}`}
+            aria-label={`${selectedLead.name} - ${selectedLead.role}`}
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 14 }}

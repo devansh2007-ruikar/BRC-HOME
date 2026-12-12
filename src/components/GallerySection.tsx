@@ -2,148 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import LogoLoop, { type LogoItem } from "@/components/LogoLoop";
-
-const CRYPTO_LOGOS: LogoItem[] = [
-  {
-    title: "Bitcoin",
-    hoverColor: "#F7931A",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="currentColor">
-        <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" strokeWidth="1.8" />
-        <path d="M13.5 9.5v13M16.5 9.5v13M11.5 11.5h5.8c2.2 0 3.7 1.1 3.7 2.8 0 1.4-1 2.3-2.5 2.6 1.8.3 2.9 1.4 2.9 3 0 1.9-1.6 3.1-4 3.1h-5.9M13.5 16.8h4.2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
-    title: "Ethereum",
-    hoverColor: "#627EEA",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="currentColor">
-        <path d="M16 3L7.5 16.5L16 21.5L24.5 16.5L16 3Z" fillOpacity="0.85" />
-        <path d="M16 23.2L7.5 18.2L16 29L24.5 18.2L16 23.2Z" fillOpacity="0.65" />
-      </svg>
-    ),
-  },
-  {
-    title: "Solana",
-    hoverColor: "#14F195",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="currentColor">
-        <path d="M7 9.5h15.5l2.5-2.5H9.5L7 9.5zm0 7.75h15.5l2.5-2.5H9.5l-2.5 2.5zm18 5.25H9.5L7 25h15.5l2.5-2.5z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Polygon",
-    hoverColor: "#8247E5",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <polygon points="10,7 16,10.5 16,17.5 10,21 4,17.5 4,10.5" />
-        <polygon points="22,11 28,14.5 28,21.5 22,25 16,21.5 16,14.5" />
-      </svg>
-    ),
-  },
-  {
-    title: "Chainlink",
-    hoverColor: "#375BD2",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="3">
-        <polygon points="16,4 26,10 26,22 16,28 6,22 6,10" />
-      </svg>
-    ),
-  },
-  {
-    title: "Avalanche",
-    hoverColor: "#E84142",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="currentColor">
-        <path d="M16 5L5 25h6.5l4.5-8.5L20.5 25H27L16 5zm5.2 14.5l-2.7 5.5h5.5l-2.8-5.5z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Arbitrum",
-    hoverColor: "#28A0F0",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <polygon points="16,4 26,9.8 26,22.2 16,28 6,22.2 6,9.8" />
-        <path d="M11 21l5-10 5 10M13 17h6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
-    title: "Optimism",
-    hoverColor: "#FF0420",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="currentColor">
-        <circle cx="11.5" cy="16" r="5" fill="none" stroke="currentColor" strokeWidth="2.6" />
-        <path d="M19.5 11v10M19.5 11.5h3.5a3 3 0 010 6h-3.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
-    title: "Uniswap",
-    hoverColor: "#FF007A",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M9 22c0-5 3.5-9 8-10l2-5 3 4c2.5 1.5 4 4.5 4 8 0 4-3 7-7 7h-5" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="19" cy="14" r="1.3" fill="currentColor" stroke="none" />
-      </svg>
-    ),
-  },
-  {
-    title: "Sui",
-    hoverColor: "#4DA2FF",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <path d="M16 4c-4.5 6-8 10.5-8 15a8 8 0 0016 0c0-4.5-3.5-9-8-15z" />
-        <path d="M12.5 19.5c1.5 1.5 5.5 1.5 7 0" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
-    title: "Toncoin",
-    hoverColor: "#0098EA",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <path d="M6.5 9.5L16 26l9.5-16.5c.6-1-.1-2.5-1.3-2.5H7.8c-1.2 0-1.9 1.5-1.3 2.5z" strokeLinejoin="round" />
-        <path d="M16 7v19" />
-      </svg>
-    ),
-  },
-  {
-    title: "Cardano",
-    hoverColor: "#0033AD",
-    node: (
-      <svg viewBox="0 0 32 32" className="h-[1em] w-[1em]" fill="currentColor">
-        <circle cx="16" cy="16" r="2.5" />
-        {[0, 60, 120, 180, 240, 300].map((a) => {
-          const rad = (a * Math.PI) / 180;
-          return (
-            <circle
-              key={a}
-              cx={16 + Math.cos(rad) * 7.5}
-              cy={16 + Math.sin(rad) * 7.5}
-              r="1.6"
-            />
-          );
-        })}
-        {[30, 90, 150, 210, 270, 330].map((a) => {
-          const rad = (a * Math.PI) / 180;
-          return (
-            <circle
-              key={a}
-              cx={16 + Math.cos(rad) * 11.5}
-              cy={16 + Math.sin(rad) * 11.5}
-              r="1"
-            />
-          );
-        })}
-      </svg>
-    ),
-  },
-];
 
 type Category = "All" | "Hackathons" | "Workshops" | "Research";
 
@@ -162,7 +20,7 @@ const CATEGORIES: Category[] = ["All", "Hackathons", "Workshops", "Research"];
 
 const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: "01",
+    id: "1",
     title: "ETHGlobal & Campus Hackathon Finals",
     category: "Hackathons",
     date: "NOV 2025",
@@ -172,7 +30,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     pattern: "nodes",
   },
   {
-    id: "02",
+    id: "2",
     title: "Zero-Knowledge Circuits Lab",
     category: "Workshops",
     date: "OCT 2025",
@@ -182,7 +40,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     pattern: "blocks",
   },
   {
-    id: "03",
+    id: "3",
     title: "Consensus & MEV Reading Group",
     category: "Research",
     date: "SEP 2025",
@@ -192,7 +50,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     pattern: "grid",
   },
   {
-    id: "04",
+    id: "4",
     title: "Solidity Security & Audit Sprint",
     category: "Workshops",
     date: "AUG 2025",
@@ -202,7 +60,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     pattern: "waves",
   },
   {
-    id: "05",
+    id: "5",
     title: "48-Hour Protocol Buildathon",
     category: "Hackathons",
     date: "APR 2025",
@@ -401,21 +259,6 @@ export default function GallerySection() {
     >
       <div className="pointer-events-none absolute inset-0 bg-architectural-grid mask-radial-fade" />
 
-      {/* Top Crypto Coins LogoLoop */}
-      <div className="relative z-10 mb-10 border-y border-charcoal/10 bg-white/75 py-3.5 backdrop-blur-sm sm:mb-14 sm:py-4">
-        <LogoLoop
-          logos={CRYPTO_LOGOS}
-          speed={85}
-          direction="left"
-          logoHeight={22}
-          gap={36}
-          hoverSpeed={0}
-          scaleOnHover
-          labels="inline"
-          ariaLabel="Crypto ecosystems and protocols"
-        />
-      </div>
-
       <div
         id="club-gallery"
         className="relative z-10 mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-8 lg:px-12"
@@ -423,10 +266,7 @@ export default function GallerySection() {
         {/* Section Header + Filters */}
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-electric">
-              03 / ARCHIVE &amp; MOMENTS
-            </span>
-            <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-charcoal sm:text-5xl">
+            <h2 className="text-3xl font-bold tracking-[-0.03em] text-charcoal sm:text-5xl">
               Club Gallery
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-charcoal/70 sm:text-base">
@@ -449,11 +289,10 @@ export default function GallerySection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(cat)}
-                  className={`min-h-[40px] rounded-full border px-4 py-2 font-mono text-xs tracking-wide transition-colors duration-200 ${
-                    active
-                      ? "border-charcoal bg-charcoal text-white"
-                      : "border-charcoal/15 bg-white/90 text-charcoal/70 hover:border-charcoal/40 hover:text-charcoal"
-                  }`}
+                  className={`min-h-[40px] rounded-full border px-4 py-2 font-mono text-xs tracking-wide transition-colors duration-200 ${active
+                    ? "border-charcoal bg-charcoal text-white"
+                    : "border-charcoal/15 bg-white/90 text-charcoal/70 hover:border-charcoal/40 hover:text-charcoal"
+                    }`}
                 >
                   {cat}
                 </button>
@@ -512,30 +351,15 @@ export default function GallerySection() {
                   </div>
                   <span
                     aria-hidden="true"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-charcoal/15 font-mono text-xs text-charcoal transition-colors duration-200 group-hover:border-electric group-hover:bg-electric group-hover:text-white"
+                    className="flex h-12 w-12 aspect-square shrink-0 items-center justify-center rounded-full border border-charcoal/15 font-mono text-[11px] font-medium text-charcoal transition-colors duration-200 group-hover:border-electric group-hover:bg-electric group-hover:text-white"
                   >
-                    &nearr;
+                    View
                   </span>
                 </div>
               </motion.button>
             ))}
           </AnimatePresence>
         </motion.div>
-      </div>
-
-      {/* Bottom Crypto Coins LogoLoop */}
-      <div className="relative z-10 mt-16 border-y border-charcoal/10 bg-white/75 py-4 backdrop-blur-sm">
-        <LogoLoop
-          logos={CRYPTO_LOGOS}
-          speed={90}
-          direction="right"
-          logoHeight={26}
-          gap={48}
-          hoverSpeed={0}
-          scaleOnHover
-          labels="inline"
-          ariaLabel="Crypto ecosystems and protocols"
-        />
       </div>
 
       {/* Lightbox Modal */}
