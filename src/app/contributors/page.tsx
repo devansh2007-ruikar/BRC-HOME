@@ -17,8 +17,6 @@ interface TeamLead {
   highlights: string[];
   accent: string;
   linkedin: string;
-  github: string;
-  instagram: string;
 }
 
 const TEAM_LEADS: TeamLead[] = [
@@ -35,8 +33,6 @@ const TEAM_LEADS: TeamLead[] = [
     highlights: ["Chapter Strategy", "Partnerships", "Ecosystem Growth"],
     accent: "#38BDF8",
     linkedin: "https://linkedin.com",
-    github: "https://github.com",
-    instagram: "https://instagram.com",
   },
   {
     id: 2,
@@ -51,8 +47,6 @@ const TEAM_LEADS: TeamLead[] = [
     highlights: ["Team Alignment", "Member Onboarding", "Program Execution"],
     accent: "#0EA5E9",
     linkedin: "https://linkedin.com",
-    github: "https://github.com",
-    instagram: "https://instagram.com",
   },
   {
     id: 3,
@@ -67,8 +61,6 @@ const TEAM_LEADS: TeamLead[] = [
     highlights: ["Hackathons", "Speaker Summits", "Workshop Logistics"],
     accent: "#38BDF8",
     linkedin: "https://www.linkedin.com/in/yash-dudhabale-33a4b6340/",
-    github: "https://github.com",
-    instagram: "https://instagram.com",
   },
   {
     id: 4,
@@ -83,8 +75,6 @@ const TEAM_LEADS: TeamLead[] = [
     highlights: ["Smart Contracts", "ZK Research", "Protocol Architecture"],
     accent: "#0EA5E9",
     linkedin: "https://www.linkedin.com/in/abhinaynachankar/",
-    github: "https://github.com",
-    instagram: "https://instagram.com",
   },
   {
     id: 5,
@@ -99,8 +89,6 @@ const TEAM_LEADS: TeamLead[] = [
     highlights: ["Next.js & TypeScript", "dApp Frontends", "Open Source"],
     accent: "#38BDF8",
     linkedin: "https://www.linkedin.com/in/aryan-nandanwar",
-    github: "https://github.com",
-    instagram: "https://instagram.com",
   },
   {
     id: 6,
@@ -115,8 +103,6 @@ const TEAM_LEADS: TeamLead[] = [
     highlights: ["Campaign Strategy", "Campus Outreach", "Partner Promotion"],
     accent: "#22D3EE",
     linkedin: "https://www.linkedin.com/in/samruddhi-sawarkar?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-    github: "https://github.com",
-    instagram: "https://instagram.com",
   },
   {
     id: 7,
@@ -131,8 +117,6 @@ const TEAM_LEADS: TeamLead[] = [
     highlights: ["Social Strategy", "Event Coverage", "Community Engagement"],
     accent: "#0EA5E9",
     linkedin: "https://www.linkedin.com/in/amitrkathare",
-    github: "https://github.com",
-    instagram: "https://instagram.com",
   },
   {
     id: 8,
@@ -147,8 +131,6 @@ const TEAM_LEADS: TeamLead[] = [
     highlights: ["Creative Direction", "Visual Storytelling", "Media Concepts"],
     accent: "#38BDF8",
     linkedin: "https://www.linkedin.com/in/aryan-patil-b088b6250/",
-    github: "https://github.com",
-    instagram: "https://instagram.com",
   },
   {
     id: 9,
@@ -163,8 +145,6 @@ const TEAM_LEADS: TeamLead[] = [
     highlights: ["UI/UX Systems", "Brand Identity", "Figma & Prototyping"],
     accent: "#22D3EE",
     linkedin: "https://linkedin.com",
-    github: "https://github.com",
-    instagram: "https://instagram.com",
   },
   {
     id: 10,
@@ -179,8 +159,6 @@ const TEAM_LEADS: TeamLead[] = [
     highlights: ["Technical Writing", "Research Digests", "Documentation"],
     accent: "#0EA5E9",
     linkedin: "https://www.linkedin.com/in/anish-kabra-083459273?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-    github: "https://github.com",
-    instagram: "https://instagram.com",
   },
 ];
 
@@ -442,7 +420,7 @@ export default function ContributorsPage() {
                   </div>
                 </div>
 
-                {/* Bottom Social Links (LinkedIn, GitHub, Instagram) */}
+                {/* Bottom Social Link (LinkedIn) */}
                 <div className="mt-8 border-t border-charcoal/10 pt-6">
                   <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-charcoal/55">
                     Connect
@@ -470,52 +448,6 @@ export default function ContributorsPage() {
                         <circle cx="4" cy="4" r="2" />
                       </svg>
                       <span>LinkedIn</span>
-                    </a>
-
-                    <a
-                      href={selectedLead.github}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      aria-label={`${selectedLead.name} on GitHub`}
-                      className="inline-flex min-h-[44px] items-center gap-2 border border-charcoal/20 bg-white px-4 py-2 font-mono text-xs font-medium text-charcoal transition-colors hover:border-[#38BDF8] hover:bg-[#E0F2FE]/50"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        className="h-4 w-4"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                      </svg>
-                      <span>GitHub</span>
-                    </a>
-
-                    <a
-                      href={selectedLead.instagram}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      aria-label={`${selectedLead.name} on Instagram`}
-                      className="inline-flex min-h-[44px] items-center gap-2 border border-charcoal/20 bg-white px-4 py-2 font-mono text-xs font-medium text-charcoal transition-colors hover:border-[#38BDF8] hover:bg-[#E0F2FE]/50"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        className="h-4 w-4"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                      </svg>
-                      <span>Instagram</span>
                     </a>
                   </div>
                 </div>
