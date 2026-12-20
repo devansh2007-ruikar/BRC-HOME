@@ -278,7 +278,7 @@ export default function ContributorsPage() {
   }, []);
 
   return (
-    <main className="min-h-screen w-full bg-paper text-charcoal">
+    <main className="min-h-screen w-full bg-black text-charcoal">
       <Navbar inverted={false} />
 
       <section className="relative w-full bg-paper px-4 pt-32 pb-24 sm:px-8 lg:px-12">

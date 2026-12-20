@@ -14,7 +14,7 @@ export default function HomePage() {
   const [inverted, setInverted] = useState(false);
 
   return (
-    <main className="min-h-screen w-full bg-paper text-charcoal">
+    <main className="min-h-screen w-full bg-black text-charcoal">
       <Navbar inverted={inverted} />
 
       {/* 1. BLOCKCHAIN Mosaic Hero + Animated Light Blue / Black / White Grid */}
