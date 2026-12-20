@@ -310,10 +310,10 @@ export default function FooterSection() {
             <div className="mt-4 space-y-2 text-sm text-white/70">
               <p>
                 <a
-                  href="mailto:contact@blockchainrbu.in"
+                  href="mailto:blockchainrcoem@gmail.com"
                   className="text-white transition-colors duration-150 hover:text-[#38BDF8]"
                 >
-                  contact@blockchainrbu.in
+                  blockchainrcoem@gmail.com
                 </a>
               </p>
               <address className="not-italic leading-relaxed text-white/65">
