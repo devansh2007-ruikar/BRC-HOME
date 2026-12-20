@@ -24,8 +24,8 @@ interface TeamLead {
 const TEAM_LEADS: TeamLead[] = [
   {
     id: 1,
-    name: "Akshay Panpaliya",
-    initials: "AP",
+    name: "Anshul Shahu",
+    initials: "AS",
     role: "President",
     department: "Chapter Leadership",
     shortBio:
