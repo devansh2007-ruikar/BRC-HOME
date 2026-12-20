@@ -62,13 +62,13 @@ void main(){
   float gap = cut.x * cut.y;
   float phase = hash(id + 11.7) * 6.28318;
   float speed = 0.9 + 0.8 * hash(id + 2.3);
-  float shimmer = 0.86 + 0.14 * sin(uTime * speed + phase);
+  float shimmer = 0.94 + 0.06 * sin(uTime * speed + phase);
   vec2 micro = (vec2(hash(id), hash(id + 3.0)) - 0.5) * 0.005 * (0.65 + 0.35 * sin(uTime * 1.2 + phase));
   vec2 uv = vUv + micro;
   float a = texture2D(uMap, uv).a;
-  float shade = 0.72 + 0.28 * hash(id + 7.0);
-  float drop = hash(id + 5.0) < 0.07 ? 0.25 : 1.0;
-  gl_FragColor = vec4(uColor, a * uOpacity * shade * shimmer * mix(0.55, 1.0, gap) * drop);
+  float shade = 0.90 + 0.10 * hash(id + 7.0);
+  float drop = hash(id + 5.0) < 0.07 ? 0.72 : 1.0;
+  gl_FragColor = vec4(uColor, a * uOpacity * shade * shimmer * mix(0.82, 1.0, gap) * drop);
 }`;
 
 function drawWord(canvas: HTMLCanvasElement, text: string, font: string) {
@@ -112,7 +112,7 @@ export default function BlockchainHero() {
     }
 
     const BG = new THREE.Color("#FFFFFF");
-    const INK = new THREE.Color("#09090B");
+    const INK = new THREE.Color("#000000");
     const ACCENT = new THREE.Color("#0EA5E9");
     const GLOW = new THREE.Color("#38BDF8");
 
