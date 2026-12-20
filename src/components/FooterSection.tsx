@@ -234,7 +234,7 @@ export default function FooterSection() {
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/blockchain_rbu/"
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Blockchain RBU on Instagram"
@@ -258,7 +258,7 @@ export default function FooterSection() {
               </a>
 
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/company/blockchain-student-chapter-rbu/home/"
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="Blockchain RBU on LinkedIn"
@@ -333,7 +333,7 @@ export default function FooterSection() {
 
           <div className="flex items-center gap-3">
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/blockchain_rbu/"
               target="_blank"
               rel="noreferrer noopener"
               aria-label="Blockchain RBU on Instagram"
@@ -356,7 +356,7 @@ export default function FooterSection() {
             </a>
 
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/company/blockchain-student-chapter-rbu/home/"
               target="_blank"
               rel="noreferrer noopener"
               aria-label="Blockchain RBU on LinkedIn"
