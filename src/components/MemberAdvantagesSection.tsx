@@ -25,9 +25,9 @@ const ADVANTAGES = [
   },
   {
     index: "4",
-    title: "Global Access",
+    title: "Industry Connections",
     description:
-      "Get free tickets to major crypto conferences (Token2049, ETHIndia) through our partnership program.",
+      "Interact with blockchain developers, Web3 enthusiasts, and experienced mentors. Get insights into real-world projects, emerging technologies, and career opportunities in the Web3 ecosystem.",
   },
   {
     index: "5",
@@ -37,9 +37,9 @@ const ADVANTAGES = [
   },
   {
     index: "6",
-    title: "Hardware Access",
+    title: "Innovation & Research",
     description:
-      "Experiment with Ledger hardware wallets and Raspberry Pi nodes available in our campus lab.",
+      "Explore emerging blockchain technologies, experiment with new protocols, and turn innovative ideas into practical projects through collaborative research and development.",
   },
 ];
 
