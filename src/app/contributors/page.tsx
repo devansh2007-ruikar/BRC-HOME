@@ -32,7 +32,7 @@ const TEAM_LEADS: TeamLead[] = [
       "Leads the Blockchain RBU chapter across technical research, industry partnerships, and flagship campus events. Guides student cohorts from foundational Web3 concepts to shipping production-ready protocols.",
     highlights: ["Chapter Strategy", "Partnerships", "Ecosystem Growth"],
     accent: "#38BDF8",
-    linkedin: "https://linkedin.com",
+    linkedin: "https://www.linkedin.com/in/anshul-shahu-72b47b339?utm_source=share_via&utm_content=profile&utm_medium=member_android",
   },
   {
     id: 2,
