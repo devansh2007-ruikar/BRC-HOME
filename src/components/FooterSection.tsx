@@ -383,21 +383,6 @@ export default function FooterSection() {
 
       {/* Large BLOCKCHAIN RBU Mosaic Title */}
       <FooterMosaicTitle />
-
-      {/* Bottom Colorful Crypto Logo Chain */}
-      <div className="pointer-events-none border-t border-white/10 bg-black py-4">
-        <LogoLoop
-          logos={CRYPTO_ECOSYSTEM_LOGOS}
-          speed={85}
-          direction="right"
-          logoHeight={24}
-          gap={48}
-          pauseOnHover={false}
-          draggable={false}
-          labels="inline"
-          ariaLabel="Crypto ecosystems and protocols bottom"
-        />
-      </div>
     </footer>
   );
 }

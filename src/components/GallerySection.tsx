@@ -260,8 +260,6 @@ export default function GallerySection() {
     >
       <div className="pointer-events-none absolute inset-0 bg-architectural-grid mask-radial-fade" />
 
-      <CryptoLogoBar direction="left" className="mb-10 sm:mb-14" />
-
       <div
         id="club-gallery"
         className="relative z-10 mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-8 lg:px-12"
